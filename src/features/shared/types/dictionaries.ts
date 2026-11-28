@@ -66,77 +66,90 @@ export interface EducationEntry {
   period: string;
 }
 
-export interface SkillEntry {
-  type: string;
-  description: string;
+export interface NavLabels {
+  work: string;
+  career: string;
+  stack: string;
+  about: string;
+  localeEs: string;
+  localeEn: string;
+}
+
+export interface HeroLabels {
+  whoami: string;
+  headline: string;
+  subheadline: string;
+  lsWork: string;
+  ready: string;
+  session: string;
+  directoriesFound: string;
+}
+
+export interface SectionLabels {
+  workPrompt: string;
+  workBranch: string;
+  workIntro: string;
+  archivePrompt: string;
+  archiveTitle: string;
+  archiveHint: string;
+  careerPrompt: string;
+  careerCommand: string;
+  stackPrompt: string;
+  stackCommand: string;
+  aboutPrompt: string;
+  aboutFile: string;
+}
+
+export interface StackGroupLabels {
+  web: string;
+  mobile: string;
+  data: string;
+  tooling: string;
+}
+
+export interface AboutLabels {
+  bio: string;
+  status: string;
+  monogram: string;
+  role: string;
+}
+
+export interface ContactLabels {
+  copy: string;
+  copied: string;
+  email: string;
+  phone: string;
+  linkedin: string;
 }
 
 export interface Dictionary {
-  boot: {
-    initializing: string;
-    modulesLoaded: string;
-    stack: string;
-    loadingPortfolio: string;
-  };
-  title: {
-    pressStart: string;
-  };
-  menu: {
-    select: string;
-    about: string;
-    experience: string;
-    skills: string;
-    education: string;
-    contact: string;
-  };
-  content: {
-    description: string;
-  };
-  about: {
-    description: string;
-    tags: string[];
-  };
+  nav: NavLabels;
+  hero: HeroLabels;
+  sections: SectionLabels;
+  about: AboutLabels;
   experience: {
-    questLog: string;
-    statusActive: string;
-    statusComplete: string;
     jobs: JobEntry[];
     projects: Record<string, ProjectEntry>;
     achievements: AchievementLabels;
-    lootObtained: string;
-    achievementsUnlocked: string;
   };
-  skills: {
-    title: string;
-    level: string;
-    frontend: string;
-    toolsAndBackend: string;
-    hint: string;
-    catalog: Record<string, SkillEntry>;
+  stack: {
+    groups: StackGroupLabels;
   };
   education: {
-    codex: string;
     entries: EducationEntry[];
   };
-  contact: {
-    command: string;
-    establishing: string;
-  };
-  game: {
-    backToTitle: string;
-  };
-  konami: {
-    title: string;
-    subtitle: string;
-    secret: string;
-  };
+  contact: ContactLabels;
   meta: {
     title: string;
     description: string;
   };
   notFound: {
     terminalTitle: string;
-    boot: Array<{ text: string; suffix: string; style: "muted" | "error" | "dim" }>;
+    boot: Array<{
+      text: string;
+      suffix: string;
+      style: "muted" | "error" | "dim";
+    }>;
     subtitle: string;
     hint: string;
     goHome: string;

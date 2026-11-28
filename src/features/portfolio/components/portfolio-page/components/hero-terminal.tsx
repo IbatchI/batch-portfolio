@@ -1,0 +1,98 @@
+import { useDictionary } from "@/src/features/shared/components/dictionary-provider";
+import {
+  getFeaturedProjects,
+  portfolioData,
+} from "@/src/features/shared/lib/portfolio-data";
+import { TerminalWindow } from "./terminal-window";
+
+export function HeroTerminal() {
+  const dictionary = useDictionary();
+  const featured = getFeaturedProjects();
+  const foundLabel = dictionary.hero.directoriesFound.replace(
+    "{count}",
+    String(featured.length)
+  );
+
+  return (
+    <section className="w-full pt-2 md:pb-2 md:pt-4" aria-labelledby="hero-headline">
+      <TerminalWindow
+        title={
+          <>
+            <span className="md:hidden">
+              {dictionary.hero.session} - 390x844
+            </span>
+            <span className="hidden md:inline">
+              {dictionary.hero.session} - 1120x640
+            </span>
+          </>
+        }
+        meta="utf-8"
+        className="bg-surface-container-high/70"
+        bodyClassName="space-y-3 font-mono text-sm md:space-y-4"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-bold text-primary">{portfolioData.handle}</span>
+          <span className="text-tertiary-fixed-dim" aria-hidden="true">
+            ❯
+          </span>
+          <span className="font-medium text-secondary">{dictionary.hero.whoami}</span>
+        </div>
+
+        <div className="max-w-[70ch] py-0.5 md:py-1">
+          <h1
+            id="hero-headline"
+            className="mb-1.5 font-sans text-[26px] font-bold leading-8 tracking-tight text-on-surface md:mb-2 md:text-[40px] md:leading-[52px]"
+          >
+            {dictionary.hero.headline}
+          </h1>
+          <p className="font-sans text-lg font-semibold leading-7 text-secondary md:text-[28px] md:leading-[38px]">
+            {dictionary.hero.subheadline}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 pt-0.5">
+          <span className="font-bold text-primary">{portfolioData.handle}</span>
+          <span className="text-tertiary-fixed-dim" aria-hidden="true">
+            ❯
+          </span>
+          <span className="font-medium text-secondary">{dictionary.hero.lsWork}</span>
+        </div>
+
+        <div className="flex flex-col gap-3 pt-0.5">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {featured.map((project, index) => (
+              <a
+                key={project.slug}
+                href={`#${project.slug}`}
+                className="flex items-center justify-between rounded border border-outline-variant/60 bg-surface-container-low/80 px-2.5 py-1.5 font-mono text-xs text-primary transition-colors hover:border-primary hover:bg-surface-variant"
+              >
+                <span>{project.slug}/</span>
+                <span className="text-[10px] text-on-surface-variant">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between border-t border-outline-variant/40 pt-1 font-mono text-[11px] text-on-surface-variant">
+            <span className="text-on-surface-variant/70">{foundLabel}</span>
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              <svg
+                className="size-3.5 shrink-0 text-primary-container"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path d="M9.2 1.2 5.8 7.1h3.1L6.4 14.8l5.6-7.4H8.7L11.5 1.2H9.2Z" />
+              </svg>
+              <span>{dictionary.hero.ready}</span>
+              <span className="animate-cursor text-sm font-bold leading-none text-primary">
+                █
+              </span>
+            </div>
+          </div>
+        </div>
+      </TerminalWindow>
+    </section>
+  );
+}

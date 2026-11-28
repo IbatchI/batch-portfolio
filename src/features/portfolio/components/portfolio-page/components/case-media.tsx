@@ -1,0 +1,70 @@
+import { ExternalLink } from "lucide-react";
+import type { Dictionary } from "@/src/features/shared/types/dictionaries";
+import type { FlattenedProject } from "@/src/features/shared/lib/portfolio-data";
+
+type CaseMediaProps = {
+  project: FlattenedProject;
+  period: string;
+  achievements: Dictionary["experience"]["achievements"];
+};
+
+export function CaseMedia({ project, period, achievements }: CaseMediaProps) {
+  const host = project.url
+    ? project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    : `${project.slug}.local`;
+
+  const visibleAchievements = project.achievements.slice(0, 6);
+
+  return (
+    <div className="flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant/60 bg-surface-container-lowest shadow-inner">
+      <div className="flex h-6 items-center gap-1.5 border-b border-outline-variant/40 bg-surface-dim px-2.5 md:h-7 md:px-3">
+        <div className="flex gap-1" aria-hidden="true">
+          <span className="size-2 rounded-full bg-surface-variant" />
+          <span className="size-2 rounded-full bg-surface-variant" />
+        </div>
+        <div className="flex-1 truncate rounded bg-surface-container-high px-2 font-mono text-[11px] text-on-surface-variant/70">
+          {host}
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between space-y-3 p-3 font-mono text-xs text-on-surface-variant/80 md:p-4">
+        <div className="flex items-center justify-between rounded border border-outline-variant/40 bg-surface-container-low px-3 py-2">
+          <span className="font-medium text-secondary">{project.company}</span>
+          <span className="font-bold text-primary">{period}</span>
+        </div>
+
+        <ul className="space-y-2">
+          {visibleAchievements.map((key) => (
+            <li key={key} className="flex gap-2">
+              <span className="text-primary" aria-hidden="true">
+                ›
+              </span>
+              <span className="text-on-surface">
+                {achievements[key as keyof typeof achievements] ?? key}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="rounded border border-outline-variant/40 bg-surface-variant/40 p-2.5 text-[11px]">
+          {project.url ? (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-secondary transition-colors hover:text-on-surface"
+            >
+              <span className="truncate">{host}</span>
+              <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
+              <span className="sr-only">(opens in new tab)</span>
+            </a>
+          ) : (
+            <span className="text-on-surface-variant">
+              engine: {project.windowMeta}
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

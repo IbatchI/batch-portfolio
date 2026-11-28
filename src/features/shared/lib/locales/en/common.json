@@ -1,34 +1,42 @@
 {
-  "boot": {
-    "initializing": "LUCAS.EXE {version} — INITIALIZING...",
-    "modulesLoaded": "[ OK ] Frontend modules loaded",
-    "stack": "[ OK ] React · Next.js · TypeScript",
-    "loadingPortfolio": "Loading portfolio data..."
+  "nav": {
+    "work": "~/work",
+    "career": "~/career",
+    "stack": "~/stack",
+    "about": "~/about",
+    "localeEs": "es",
+    "localeEn": "en"
   },
-  "title": {
-    "pressStart": "[ PRESS START ]"
+  "hero": {
+    "whoami": "whoami",
+    "headline": "Senior frontend.",
+    "subheadline": "This is what I built.",
+    "lsWork": "ls -1 work/",
+    "ready": "ready",
+    "session": "session :: zsh",
+    "directoriesFound": "{count} directories found"
   },
-  "menu": {
-    "select": "// SELECT",
-    "about": "About",
-    "experience": "Experience",
-    "skills": "Skills",
-    "education": "Education",
-    "contact": "Transmission"
-  },
-  "content": {
-    "description": "// DESCRIPTION"
+  "sections": {
+    "workPrompt": "~/work",
+    "workBranch": "main",
+    "workIntro": "Cases where frontend architecture solved concrete problems of scale, performance, and product.",
+    "archivePrompt": "~/work/archive",
+    "archiveTitle": "More projects",
+    "archiveHint": "Expand a row to see the details.",
+    "careerPrompt": "~/career",
+    "careerCommand": "git log --oneline",
+    "stackPrompt": "~/stack",
+    "stackCommand": "ls -la",
+    "aboutPrompt": "cat",
+    "aboutFile": "about.md"
   },
   "about": {
-    "description": "Frontend Developer. Specialist in React, Next.js and TypeScript. Mendoza (remote).",
-    "tags": ["React", "Next.js", "TS", "+3 years"]
+    "bio": "I'm Lucas, a frontend developer focused on technical precision, performance, and user experience. I work embedded in product teams and on demanding projects where visual detail and stability are non-negotiable. I'm passionate about the intersection of interaction design and maintainable code. Mendoza, remote.",
+    "status": "status: available_for_architecture",
+    "monogram": "LH",
+    "role": "Lucas - Senior Frontend Developer"
   },
   "experience": {
-    "questLog": "QUEST LOG — MISSIONS",
-    "statusActive": "ACTIVE",
-    "statusComplete": "COMPLETE",
-    "lootObtained": "// LOOT OBTAINED",
-    "achievementsUnlocked": "// ACHIEVEMENTS UNLOCKED",
     "jobs": [
       {
         "company": "Mindata",
@@ -53,7 +61,7 @@
     ],
     "projects": {
       "RIU Hotels Website": {
-        "name": "RIU Hotels & Resorts — Official Website",
+        "name": "RIU Hotels & Resorts - Official Website",
         "description": "Mindata is a digital services consultancy with an agile approach and distributed teams. As a senior frontend developer in Angular, I work on the official RIU Hotels & Resorts website (riu.com/es): a high-traffic, multilingual site for a global hotel chain, with a focus on code quality, frontend architecture, and user experience at scale."
       },
       "YClick": {
@@ -65,7 +73,7 @@
         "description": "Corporate landing with 95+ Lighthouse score. Full i18n (es/en) with middleware-based locale detection. Form validation with Zod + React Hook Form."
       },
       "CGI Capital Platform": {
-        "name": "CGI Capital — Investment Platform",
+        "name": "CGI Capital - Investment Platform",
         "description": "Internal web platform for investment portfolio management. Multi-comitente account selector, real-time portfolio breakdown by asset type, paginated transaction history, and multi-currency support (MEP, USD, ARS)."
       },
       "Midas Filters Commerce": {
@@ -73,23 +81,19 @@
         "description": "I led from scratch the reengineering of an automotive filters/spare-parts eCommerce, defining frontend architecture, engineering standards, and delivery roadmap. We implemented robust auth, access control, catalog, stock control, cart and checkout flow, with a strong focus on scalability, maintainability, and code quality."
       },
       "EDEMSA Contratistas": {
-        "name": "EDEMSA Contractors — Cross-cutting Feature",
+        "name": "EDEMSA Contractors - Cross-cutting Feature",
         "description": "I led the frontend development of a cross-cutting feature for EDEMSA's contractor platform, impacting multiple business modules with a focus on complex forms. I implemented role-based flows, reusable component patterns, and robust async/error handling, ensuring maintainability and scalability across the application."
       },
-      "Mobile App": {
-        "name": "Mobile App",
-        "description": "Cross-platform mobile application with monorepo architecture."
-      },
       "UP App": {
-        "name": "UP App — Kids Content Platform",
+        "name": "UP App - Kids Content Platform",
         "description": "I helped build from scratch a cross-platform mobile app inspired by TikTok, focused on curated content for kids. We built it on a solid Expo + React Native foundation, integrating video feed experiences, multi-profile onboarding, authentication, local persistence, i18n, and observability tooling. The product reached an advanced stage and received very positive feedback during an audit conducted by former Meta engineers."
       },
       "Core DAO Ecosystem": {
-        "name": "Core DAO — Web Ecosystem",
+        "name": "Core DAO - Web Ecosystem",
         "description": "Multifaceted project across Core DAO's web ecosystem (Bitcoin DeFi blockchain). I redesigned the coredao.org homepage as a scroll storytelling experience: full-viewport sections, GSAP + Lenis + ScrollTrigger animations, Spline 3D hero, and live on-chain metrics. I also worked on stake.coredao.org (landing + staking dApp), bridge.coredao.org (cross-chain bridge), and other organization properties, maintaining visual and animation consistency across repos."
       },
       "Agripay Back Office": {
-        "name": "Agripay — Back Office",
+        "name": "Agripay - Back Office",
         "description": "Agripay is a Pampas-born fintech with 30+ years of agro experience: they created the world's first non-monetary wallet to turn grains into transactional currency. I joined the Angular frontend team, making technical decisions and setting up E2E testing with Cypress from scratch. We built the web back office with functional parity to the mobile app, digitizing the agro payment circuit alongside mobile and backend teams. agripay.ar is a company reference; the landing page was outside my scope."
       }
     },
@@ -144,33 +148,15 @@
       "crossRepoConsistency": "Cross-repo Consistency"
     }
   },
-  "skills": {
-    "title": "× SKILLS — LUCAS.EXE",
-    "level": "LVL 6 · FRONTEND KNIGHT",
-    "frontend": "// FRONTEND",
-    "toolsAndBackend": "// TOOLS & BACKEND",
-    "hint": "Hover a skill to inspect it",
-    "catalog": {
-      "react": { "type": "FRONTEND MAGIC", "description": "An ancient framework for crafting reactive user interfaces. Wield with precision." },
-      "nextjs": { "type": "FULLSTACK FRAMEWORK", "description": "React's battle-tested companion. SSR, RSC and routing forged into one blade." },
-      "typescript": { "type": "TYPE SORCERY", "description": "Adds a protective layer of types over JavaScript. Repels runtime demons." },
-      "javascript": { "type": "CORE LANGUAGE", "description": "The primordial tongue of the web. Powers every artifact in the realm." },
-      "tailwind": { "type": "STYLING ARTS", "description": "Utility-first styling incantations. Design at the speed of thought." },
-      "git": { "type": "VERSION CONTROL", "description": "A time-travel relic. Branch, merge and rewind history at will." },
-      "github": { "type": "GUILD PLATFORM", "description": "The great hall where code is shared, reviewed and shipped." },
-      "gitlab": { "type": "GUILD PLATFORM", "description": "Fortress of CI/CD pipelines and self-hosted repositories." },
-      "reactNative": { "type": "MOBILE MAGIC", "description": "Cast React spells onto iOS and Android from a single codebase." },
-      "storybook": { "type": "COMPONENT FORGE", "description": "An isolated workshop for building and testing UI components." },
-      "testingLibrary": { "type": "QUALITY WARD", "description": "Tests components the way users actually use them. Guards against regressions." },
-      "vitest": { "type": "QUALITY WARD", "description": "A blazing-fast test runner. Slays bugs before they escape to production." },
-      "reactQuery": { "type": "DATA SUMMONING", "description": "Fetches, caches and syncs server state. Async chaos, tamed." },
-      "zustand": { "type": "STATE KEEPER", "description": "A tiny, fearless bear that guards your global state." },
-      "zod": { "type": "SCHEMA GUARDIAN", "description": "Validates and parses data at the gates. Nothing malformed passes." },
-      "reactHookForm": { "type": "FORM CRAFT", "description": "Performant forms with minimal re-renders. Validation woven in." }
+  "stack": {
+    "groups": {
+      "web": "Web interfaces",
+      "mobile": "Mobile apps",
+      "data": "Data and state",
+      "tooling": "Testing and tooling"
     }
   },
   "education": {
-    "codex": "// CODEX ENTRIES DISCOVERED",
     "entries": [
       {
         "title": "Systems Engineering",
@@ -185,39 +171,34 @@
     ]
   },
   "contact": {
-    "command": "$ contact --init lucas.hernandez",
-    "establishing": "► signal established..."
-  },
-  "game": {
-    "backToTitle": "← BACK TO TITLE"
-  },
-  "konami": {
-    "title": "KONAMI CODE ACTIVATED!",
-    "subtitle": "+30 LIVES · GOD MODE ENABLED",
-    "secret": "You found a secret!"
+    "copy": "Copy email",
+    "copied": "Email copied",
+    "email": "Email",
+    "phone": "Phone",
+    "linkedin": "LinkedIn"
   },
   "meta": {
-    "title": "LUCAS.EXE | Frontend Developer",
+    "title": "Lucas Hernandez | Frontend Developer",
     "description": "Lucas Hernandez Portfolio - Frontend Developer specialist in React, Next.js and TypeScript"
   },
   "notFound": {
-    "terminalTitle": "lucas.exe — bash — 80×24",
+    "terminalTitle": "lucas@portfolio - bash - 80x24",
     "boot": [
-      { "text": "> SYSTEM BOOT................... ",    "suffix": "ok",   "style": "muted" },
-      { "text": "> LOADING MODULES............... ",   "suffix": "ok",   "style": "muted" },
-      { "text": "> RESOLVING PATH................ ",   "suffix": "fail", "style": "muted" },
-      { "text": "> ERROR 0x0000404: PAGE_NOT_FOUND",   "suffix": "",     "style": "error" },
-      { "text": "> STACK TRACE:",                       "suffix": "",     "style": "muted" },
+      { "text": "> SYSTEM BOOT................... ", "suffix": "ok", "style": "muted" },
+      { "text": "> LOADING MODULES............... ", "suffix": "ok", "style": "muted" },
+      { "text": "> RESOLVING PATH................ ", "suffix": "fail", "style": "muted" },
+      { "text": "> ERROR 0x0000404: PAGE_NOT_FOUND", "suffix": "", "style": "error" },
+      { "text": "> STACK TRACE:", "suffix": "", "style": "muted" },
       { "text": "    at Router.resolve (/src/app/router.ts:88)", "suffix": "", "style": "dim" },
-      { "text": "    at App.navigate (/src/app/index.ts:42)",    "suffix": "", "style": "dim" },
-      { "text": "    at window.onpopstate (browser)",             "suffix": "", "style": "dim" },
-      { "text": "> ATTEMPTING RECOVERY........... ",   "suffix": "fail", "style": "muted" },
-      { "text": "> KERNEL PANIC. HALTING EXECUTION.",  "suffix": "",     "style": "error" }
+      { "text": "    at App.navigate (/src/app/index.ts:42)", "suffix": "", "style": "dim" },
+      { "text": "    at window.onpopstate (browser)", "suffix": "", "style": "dim" },
+      { "text": "> ATTEMPTING RECOVERY........... ", "suffix": "fail", "style": "muted" },
+      { "text": "> KERNEL PANIC. HALTING EXECUTION.", "suffix": "", "style": "error" }
     ],
     "subtitle": "The requested path does not exist in this system.",
     "hint": "The file was deleted, never existed, or the universe made a typo.",
     "goHome": "cd home",
-    "goBack": "← go back",
+    "goBack": "<- go back",
     "prompt": "lucas@portfolio:~$"
   }
 }

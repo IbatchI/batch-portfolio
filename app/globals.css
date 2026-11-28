@@ -4,194 +4,149 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Game palette - Dark, cinematic, retro */
-  --background: oklch(0.08 0.01 250);
-  --foreground: oklch(0.75 0.02 220);
-  
-  /* Primary - Neon cyan/blue (Star Wars lightsaber) */
-  --primary: oklch(0.7 0.2 200);
-  --primary-foreground: oklch(0.1 0.01 250);
-  
-  /* Secondary - Gold/Yellow (Assassin's Creed) */
-  --secondary: oklch(0.75 0.18 85);
-  --secondary-foreground: oklch(0.1 0.01 250);
-  
-  /* Accent - Purple (Gotham/Batman) */
-  --accent: oklch(0.55 0.2 300);
-  --accent-foreground: oklch(0.95 0.01 250);
-  
-  /* Muted for borders and subtle elements */
-  --muted: oklch(0.25 0.02 220);
-  --muted-foreground: oklch(0.55 0.02 220);
-  
-  /* Card backgrounds */
-  --card: oklch(0.12 0.015 250);
-  --card-foreground: oklch(0.75 0.02 220);
-  
-  /* Border */
-  --border: oklch(0.3 0.04 200);
-  
-  /* Success green */
-  --success: oklch(0.65 0.2 145);
-  
-  /* Warning/active yellow */
-  --warning: oklch(0.75 0.18 85);
-  
-  /* Pink accent */
-  --pink: oklch(0.7 0.2 350);
-  
+  --background: #121221;
+  --foreground: #e3e0f7;
+
+  --surface: #121221;
+  --surface-dim: #121221;
+  --surface-bright: #383849;
+  --surface-container-lowest: #0d0d1c;
+  --surface-container-low: #1a1a2a;
+  --surface-container: #1e1e2e;
+  --surface-container-high: #292839;
+  --surface-container-highest: #333344;
+  --surface-variant: #333344;
+
+  --on-surface: #e3e0f7;
+  --on-surface-variant: #c1c9bc;
+
+  --primary: #c5ffbf;
+  --primary-container: #a6e3a1;
+  --primary-foreground: #00390c;
+  --on-primary: #00390c;
+
+  --secondary: #87d5c8;
+  --secondary-foreground: #00201c;
+  --secondary-container: #02655b;
+
+  --tertiary: #ffecef;
+  --tertiary-container: #ffc5d2;
+  --tertiary-fixed-dim: #ffb1c4;
+
+  --muted: #292839;
+  --muted-foreground: #c1c9bc;
+
+  --card: #292839;
+  --card-foreground: #e3e0f7;
+
+  --popover: #1e1e2e;
+  --popover-foreground: #e3e0f7;
+
+  --border: #41493f;
+  --input: #333344;
+  --ring: #c5ffbf;
+
+  --outline: #8b9387;
+  --outline-variant: #41493f;
+
+  --destructive: #ffb4ab;
+  --destructive-foreground: #690005;
+  --error: #ffb4ab;
+
   --radius: 0.25rem;
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --input: var(--muted);
-  --ring: var(--primary);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.95 0.01 0);
 }
 
 @theme inline {
-  --font-sans: 'Press Start 2P', monospace;
-  --font-mono: 'JetBrains Mono', 'Geist Mono', monospace;
+  --font-sans: var(--font-plus-jakarta), 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-variant: var(--surface-variant);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-on-primary: var(--on-primary);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-container: var(--secondary-container);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-tertiary-fixed-dim: var(--tertiary-fixed-dim);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-pink: var(--pink);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-error: var(--error);
+
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 2px);
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-surface-container text-on-surface antialiased;
+  }
+
+  ::selection {
+    background: var(--surface-variant);
+    color: var(--on-surface);
   }
 }
 
-/* Scanlines effect */
-.scanlines {
-  position: relative;
-  overflow: hidden;
+@keyframes terminal-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
-.scanlines::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(0, 0, 0, 0.15),
-    rgba(0, 0, 0, 0.15) 1px,
-    transparent 1px,
-    transparent 2px
-  );
-  pointer-events: none;
-  z-index: 100;
+.animate-cursor {
+  animation: terminal-blink 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-/* CRT flicker effect */
-@keyframes flicker {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.98; }
-  25%, 75% { opacity: 0.99; }
-}
-
-.crt-flicker {
-  animation: flicker 0.15s infinite;
-}
-
-/* Glow text effect */
-.text-glow-cyan {
-  text-shadow: 0 0 10px oklch(0.7 0.2 200 / 0.8), 0 0 20px oklch(0.7 0.2 200 / 0.5), 0 0 30px oklch(0.7 0.2 200 / 0.3);
-}
-
-.text-glow-gold {
-  text-shadow: 0 0 10px oklch(0.75 0.18 85 / 0.8), 0 0 20px oklch(0.75 0.18 85 / 0.5);
-}
-
-.text-glow-green {
-  text-shadow: 0 0 8px oklch(0.65 0.2 145 / 0.8);
-}
-
-.text-glow-pink {
-  text-shadow: 0 0 8px oklch(0.7 0.2 350 / 0.8);
-}
-
-/* Pixel border */
-.pixel-border {
-  border: 2px solid;
-  box-shadow: 
-    inset -2px -2px 0 0 oklch(0.2 0.02 220),
-    inset 2px 2px 0 0 oklch(0.4 0.02 220);
-}
-
-/* Rain animation */
-@keyframes rain {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
-}
-
-/* Stars twinkling */
-@keyframes twinkle {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 1; }
-}
-
-/* Ezio running animation */
-@keyframes ezioRun {
-  0% { transform: translateX(-50px); }
-  100% { transform: translateX(calc(100vw + 50px)); }
-}
-
-/* Blink cursor */
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
-}
-
-.cursor-blink {
-  animation: blink 1s infinite;
-}
-
-/* Progress bar animation */
-@keyframes loadProgress {
-  0% { width: 0%; }
-  100% { width: 100%; }
-}
-
-/* Typing animation */
-@keyframes typing {
-  from { width: 0; }
-  to { width: 100%; }
-}
-
-/* Lightsaber cursor */
-.lightsaber-cursor {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='11' y='2' width='2' height='14' fill='%2300d4ff'/%3E%3Crect x='10' y='16' width='4' height='6' fill='%23666'/%3E%3C/svg%3E") 12 0, auto;
-}
-
-/* Selection styling */
-::selection {
-  background: oklch(0.7 0.2 200 / 0.4);
-  color: oklch(0.95 0.01 250);
+@media (prefers-reduced-motion: reduce) {
+  .animate-cursor {
+    animation: none;
+    opacity: 1;
+  }
 }

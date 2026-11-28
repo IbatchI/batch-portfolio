@@ -1,1 +1,1 @@
-export { PortfolioGame } from "./components/portfolio-game";
+export { PortfolioPage } from "./components/portfolio-page/portfolio-page";

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getDictionary } from '@/src/features/shared/lib/get-dictionary'
 import { DictionaryProvider } from '@/src/features/shared/components/dictionary-provider'
+import { LocaleHtmlLang } from '@/src/features/shared/components/locale-html-lang'
 
 export async function generateMetadata({
   params,
@@ -28,6 +29,7 @@ export default async function LocaleLayout({
 
   return (
     <DictionaryProvider dictionary={dictionary}>
+      <LocaleHtmlLang locale={locale} />
       {children}
     </DictionaryProvider>
   );

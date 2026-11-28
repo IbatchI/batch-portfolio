@@ -9,13 +9,13 @@ const LINE_DELAYS = [0, 450, 950, 1500, 1900, 2150, 2350, 2550, 2950, 3450];
 const MAIN_BLOCK_DELAY = 3850;
 
 const LINE_CLASS: Record<string, string> = {
-  muted: "text-muted-foreground",
-  error: "text-destructive",
-  dim: "text-muted-foreground/50",
+  muted: "text-on-surface-variant",
+  error: "text-error",
+  dim: "text-outline",
 };
 
 function getLineClass(style: string): string {
-  return LINE_CLASS[style] ?? "text-muted-foreground";
+  return LINE_CLASS[style] ?? "text-on-surface-variant";
 }
 
 type Props = { notFound: Dictionary["notFound"] };
@@ -44,22 +44,13 @@ export function NotFoundClient({ notFound }: Props) {
   }, [visibleLines]);
 
   return (
-    <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-background px-6 py-6 font-mono">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-5"
-        style={{
-          background:
-            "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 4px)",
-        }}
-      />
-
-      <div className="relative z-6 mb-7 w-full max-w-140 overflow-hidden rounded-lg border border-border bg-card">
-        <div className="flex items-center gap-1.5 border-b border-border bg-card px-3 py-2">
-          <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-          <span className="size-2.5 rounded-full bg-[#ffbd2e]" />
-          <span className="size-2.5 rounded-full bg-[#28c840]" />
-          <span className="ml-2 text-[11px] tracking-widest text-muted-foreground">
+    <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-surface-container px-6 py-6 font-mono">
+      <div className="relative z-6 mb-7 w-full max-w-140 overflow-hidden rounded-xl bg-surface-container-high/70 shadow-md">
+        <div className="flex h-9 items-center gap-1.5 bg-surface-dim/90 px-3">
+          <span className="size-2.5 rounded-full bg-error/80" aria-hidden="true" />
+          <span className="size-2.5 rounded-full bg-tertiary-container/80" aria-hidden="true" />
+          <span className="size-2.5 rounded-full bg-primary/80" aria-hidden="true" />
+          <span className="ml-2 text-[11px] tracking-tight text-on-surface-variant">
             {notFound.terminalTitle}
           </span>
         </div>
@@ -70,7 +61,11 @@ export function NotFoundClient({ notFound }: Props) {
               {line.suffix === "ok" || line.suffix === "fail" ? (
                 <>
                   <span className={getLineClass(line.style)}>{line.text}</span>
-                  <span className={line.suffix === "ok" ? "text-primary" : "text-destructive"}>
+                  <span
+                    className={
+                      line.suffix === "ok" ? "text-primary" : "text-error"
+                    }
+                  >
                     [{line.suffix.toUpperCase()}]
                   </span>
                 </>
@@ -83,54 +78,57 @@ export function NotFoundClient({ notFound }: Props) {
       </div>
 
       <div
-        className="relative z-6 w-full max-w-140 text-center transition-all duration-500 ease-out"
+        className="relative z-6 w-full max-w-140 text-center transition-all duration-500 ease-out motion-reduce:transition-none"
         style={{
           opacity: visible ? 1 : 0,
           transform: visible ? "translateY(0)" : "translateY(14px)",
         }}
       >
         <span
-          className="block font-sans leading-none tracking-tighter text-primary transition-all duration-100"
+          className="block font-sans font-bold leading-none tracking-tight text-primary transition-all duration-100"
           style={{
             fontSize: "clamp(72px, 16vw, 116px)",
             textShadow: isGlitching
-              ? "3px 0 var(--color-destructive), -3px 0 var(--color-primary), 0 0 36px color-mix(in oklch, var(--color-primary) 40%, transparent)"
-              : "0 0 36px color-mix(in oklch, var(--color-primary) 30%, transparent)",
+              ? "3px 0 var(--error), -3px 0 var(--primary)"
+              : undefined,
             transform: isGlitching ? "skewX(-1deg)" : "none",
           }}
         >
           {num404}
         </span>
 
-        <div className="mx-auto my-5 h-0.5 w-14 bg-border" />
+        <div className="mx-auto my-5 h-0.5 w-14 bg-outline-variant" />
 
-        <p className="mb-1.5 text-[13px] tracking-wide text-foreground">
+        <p className="mb-1.5 text-[13px] tracking-wide text-on-surface">
           <span className="text-primary">ERROR:</span> {notFound.subtitle}
         </p>
 
-        <p className="mb-6 text-[11px] tracking-wide text-muted-foreground/60">
+        <p className="mb-6 text-[11px] tracking-wide text-on-surface-variant/70">
           {notFound.hint}
         </p>
 
         <div className="mb-5 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
-            className="rounded border border-primary px-5 py-2 text-xs tracking-widest text-primary transition-colors duration-200 hover:bg-primary hover:text-primary-foreground"
+            className="inline-flex min-h-11 items-center rounded border border-primary px-5 py-2 text-xs tracking-widest text-primary transition-colors duration-200 hover:bg-primary hover:text-on-primary"
           >
             <span className="mr-1.5">~/</span>
             {notFound.goHome}
           </Link>
           <button
+            type="button"
             onClick={() => window.history.back()}
-            className="rounded border border-border px-5 py-2 text-xs tracking-widest text-muted-foreground transition-colors duration-200 hover:border-muted-foreground hover:text-foreground"
+            className="inline-flex min-h-11 items-center rounded border border-outline-variant px-5 py-2 text-xs tracking-widest text-on-surface-variant transition-colors duration-200 hover:border-on-surface-variant hover:text-on-surface"
           >
             {notFound.goBack}
           </button>
         </div>
 
         <p className="text-xs tracking-wide">
-          <span className="text-muted-foreground/60">{notFound.prompt}</span>{" "}
-          <span className="animate-[blink_0.6s_step-start_infinite] text-primary">█</span>
+          <span className="text-on-surface-variant/60">{notFound.prompt}</span>{" "}
+          <span className="animate-cursor text-primary" aria-hidden="true">
+            █
+          </span>
         </p>
       </div>
     </div>

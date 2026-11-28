@@ -7,29 +7,29 @@ alwaysApply: true
 
 ## Feature layout
 
-- Domain code lives in `src/features/<feature>/` (boot, title, game, menu, portfolio, shared).
+- Domain code lives in `src/features/<feature>/` (portfolio, shared).
 - Each feature exposes its public API via `index.ts`.
 - Cross-cutting infra (i18n, data, hooks, shadcn UI) lives in `src/features/shared/`.
 
 ## File naming
 
-- **Files:** kebab-case (`boot-screen.tsx`, `portfolio-game.tsx`, `experience-content.tsx`).
-- **Exports:** PascalCase (`BootScreen`, `PortfolioGame`, `ExperienceContent`).
-- Do not use PascalCase filenames for components (legacy `BootScreen.tsx` was renamed).
+- **Files:** kebab-case (`portfolio-page.tsx`, `featured-case.tsx`, `hero-terminal.tsx`).
+- **Exports:** PascalCase (`PortfolioPage`, `FeaturedCase`, `HeroTerminal`).
+- Do not use PascalCase filenames for components.
 
 ## Screen + subcomponents
 
 Complex screens use a nested `components/` folder:
 
 ```
-game-screen/
-├── game-screen.tsx          # orchestrator
+portfolio-page/
+├── portfolio-page.tsx          # orchestrator
 └── components/
-    ├── game-footer.tsx      # one export per file
-    └── konami-modal.tsx
+    ├── site-header.tsx         # one export per file
+    └── featured-case.tsx
 ```
 
-Extract reusable or non-trivial React components to sibling files under `components/` (see `skill-bar.tsx`, `tech-icon.tsx`). Keep screen files as thin orchestrators.
+Extract reusable or non-trivial React components to sibling files under `components/` (see `terminal-window.tsx`, `case-media.tsx`). Keep screen files as thin orchestrators.
 
 ## Cursor skills
 
