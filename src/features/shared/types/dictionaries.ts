@@ -73,6 +73,11 @@ export interface NavLabels {
   about: string;
   localeEs: string;
   localeEn: string;
+  language: string;
+  skipToContent: string;
+  primary: string;
+  sections: string;
+  newTab: string;
 }
 
 export interface HeroLabels {

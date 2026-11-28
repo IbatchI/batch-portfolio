@@ -1,52 +1,44 @@
-import { useDictionary } from "@/src/features/shared/components/dictionary-provider";
 import { portfolioData } from "@/src/features/shared/lib/portfolio-data";
+import type { Dictionary } from "@/src/features/shared/types/dictionaries";
 import { SectionPrompt } from "./section-prompt";
 
-export function CareerLog() {
-  const dictionary = useDictionary();
+const DOT_OPACITY = ["bg-primary", "bg-primary/80", "bg-primary/60", "bg-primary/40"];
 
+type CareerLogProps = {
+  dictionary: Dictionary;
+};
+
+export function CareerLog({ dictionary }: CareerLogProps) {
   return (
     <section
       id="trayectoria"
       className="w-full scroll-mt-28 space-y-3 md:scroll-mt-20 md:space-y-6"
       aria-labelledby="career-heading"
     >
-      <div>
-        <SectionPrompt
-          path={dictionary.sections.careerPrompt}
-          command="git"
-          args="log --oneline"
-        />
-        <h2 id="career-heading" className="sr-only">
-          {dictionary.sections.careerPrompt}
-        </h2>
-      </div>
+      <SectionPrompt
+        id="career-heading"
+        path={dictionary.sections.careerPrompt}
+        command="git"
+        args="log --oneline"
+      />
 
-      <div className="space-y-4 rounded-xl border border-outline-variant/60 bg-surface-container-high/60 p-4 shadow-md md:p-6">
+      <ol className="space-y-4 rounded-xl border border-outline-variant/60 bg-surface-container-high/60 p-4 shadow-md md:p-6">
         {portfolioData.experience.map((job, index) => {
           const jobCopy = dictionary.experience.jobs.find(
             (entry) => entry.company === job.company
           );
-          const opacity =
-            index === 0
-              ? "bg-primary"
-              : index === 1
-                ? "bg-primary/80"
-                : index === 2
-                  ? "bg-primary/60"
-                  : "bg-primary/40";
 
           return (
-            <div
+            <li
               key={job.company}
               className="relative space-y-1 border-l border-outline-variant pl-5 md:pl-8"
             >
               <div
-                className={`absolute -left-[5px] top-1.5 size-2.5 rounded-full ring-2 ring-surface-container-high ${opacity}`}
+                className={`absolute -left-[5px] top-1.5 size-2.5 rounded-full ring-2 ring-surface-container-high ${DOT_OPACITY[index] ?? "bg-primary/40"}`}
                 aria-hidden="true"
               />
               <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
-                <span className="font-bold text-tertiary-fixed-dim">
+                <span className="font-bold text-tertiary-fixed-dim" aria-hidden="true">
                   {job.commitHash}
                 </span>
                 <span className="text-outline" aria-hidden="true">
@@ -58,7 +50,7 @@ export function CareerLog() {
                 <span className="text-outline" aria-hidden="true">
                   |
                 </span>
-                <span className="font-semibold text-on-surface">{job.company}</span>
+                <h3 className="font-semibold text-on-surface">{job.company}</h3>
               </div>
               {jobCopy?.role ? (
                 <p className="font-mono text-xs font-medium text-secondary">
@@ -76,21 +68,21 @@ export function CareerLog() {
                       {project.featured ? (
                         <a
                           href={`#${project.slug}`}
-                          className="text-secondary transition-colors hover:text-on-surface"
+                          className="py-0.5 text-secondary underline-offset-2 transition-colors hover:text-on-surface hover:underline"
                         >
                           {entry?.name ?? project.key}
                         </a>
                       ) : (
-                        <span>{entry?.name ?? project.key}</span>
+                        <span className="py-0.5">{entry?.name ?? project.key}</span>
                       )}
                     </li>
                   );
                 })}
               </ul>
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ol>
     </section>
   );
 }

@@ -5,7 +5,12 @@
     "stack": "~/stack",
     "about": "~/sobre-mi",
     "localeEs": "es",
-    "localeEn": "en"
+    "localeEn": "en",
+    "language": "Idioma",
+    "skipToContent": "Saltar al contenido",
+    "primary": "Principal",
+    "sections": "Secciones",
+    "newTab": "(se abre en una pestaña nueva)"
   },
   "hero": {
     "whoami": "whoami",

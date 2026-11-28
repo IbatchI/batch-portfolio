@@ -9,7 +9,8 @@ alwaysApply: true
 
 - Domain code lives in `src/features/<feature>/` (portfolio, shared).
 - Each feature exposes its public API via `index.ts`.
-- Cross-cutting infra (i18n, data, hooks, shadcn UI) lives in `src/features/shared/`.
+- Cross-cutting infra (i18n, data, hooks) lives in `src/features/shared/`.
+- Screens are Server Components that receive the dictionary as props; only interactive leaves (header, locale switcher, copy button) use `"use client"`.
 
 ## File naming
 

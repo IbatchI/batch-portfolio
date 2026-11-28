@@ -1,10 +1,13 @@
 import { ExternalLink } from "lucide-react";
-import { useDictionary } from "@/src/features/shared/components/dictionary-provider";
 import { getArchiveProjects } from "@/src/features/shared/lib/portfolio-data";
+import type { Dictionary } from "@/src/features/shared/types/dictionaries";
 import { SectionPrompt } from "./section-prompt";
 
-export function ProjectsArchive() {
-  const dictionary = useDictionary();
+type ProjectsArchiveProps = {
+  dictionary: Dictionary;
+};
+
+export function ProjectsArchive({ dictionary }: ProjectsArchiveProps) {
   const projects = getArchiveProjects();
 
   return (
@@ -14,11 +17,8 @@ export function ProjectsArchive() {
       aria-labelledby="archive-heading"
     >
       <div className="space-y-1">
-        <SectionPrompt path={dictionary.sections.archivePrompt} />
-        <h2 id="archive-heading" className="sr-only">
-          {dictionary.sections.archiveTitle}
-        </h2>
-        <p className="font-sans text-xs text-on-surface-variant md:text-sm">
+        <SectionPrompt id="archive-heading" path={dictionary.sections.archivePrompt} />
+        <p className="font-sans text-sm text-on-surface-variant">
           {dictionary.sections.archiveHint}
         </p>
       </div>
@@ -33,13 +33,16 @@ export function ProjectsArchive() {
             const title = entry?.name ?? project.key;
             const description = entry?.description ?? "";
             const period = job?.period ?? project.period;
+            const host = project.url
+              ?.replace(/^https?:\/\//, "")
+              .replace(/\/$/, "");
 
             return (
               <li key={project.slug}>
                 <details className="group">
                   <summary className="flex cursor-pointer list-none items-start gap-3 px-3.5 py-3.5 transition-colors hover:bg-surface-container/50 md:items-center md:px-6 md:py-4 [&::-webkit-details-marker]:hidden">
                     <span
-                      className="mt-1 font-mono text-xs text-primary transition-transform group-open:rotate-90"
+                      className="mt-1 font-mono text-xs text-primary transition-transform group-open:rotate-90 motion-reduce:transition-none md:mt-0"
                       aria-hidden="true"
                     >
                       ›
@@ -70,35 +73,33 @@ export function ProjectsArchive() {
                         ))}
                       </div>
                     </div>
+                  </summary>
+                  <div className="space-y-3 border-t border-outline-variant/30 bg-surface-container-low/40 px-3.5 py-3.5 md:px-6 md:py-4 md:pl-12">
+                    <p className="max-w-[70ch] text-pretty font-sans text-sm leading-relaxed text-on-surface">
+                      {description}
+                    </p>
+                    <ul className="flex flex-wrap gap-1">
+                      {project.tech.map((tech) => (
+                        <li
+                          key={tech}
+                          className="rounded bg-surface-container px-2 py-0.5 font-mono text-[11px] text-on-surface-variant"
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
                     {project.url ? (
                       <a
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 min-w-11 items-center justify-center text-secondary transition-colors hover:text-on-surface"
-                        onClick={(event) => event.stopPropagation()}
+                        className="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs text-secondary transition-colors hover:text-on-surface"
                       >
-                        <ExternalLink className="size-4" aria-hidden="true" />
-                        <span className="sr-only">
-                          {title} (opens in new tab)
-                        </span>
+                        <span className="break-all">{host}</span>
+                        <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
+                        <span className="sr-only">{dictionary.nav.newTab}</span>
                       </a>
                     ) : null}
-                  </summary>
-                  <div className="space-y-3 border-t border-outline-variant/30 bg-surface-container-low/40 px-3.5 py-3.5 md:px-6 md:py-4 md:pl-12">
-                    <p className="max-w-[70ch] font-sans text-sm leading-relaxed text-on-surface">
-                      {description}
-                    </p>
-                    <div className="flex flex-wrap gap-1">
-                      {project.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded bg-surface-container px-2 py-0.5 font-mono text-[11px] text-on-surface-variant"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
                   </div>
                 </details>
               </li>

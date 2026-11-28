@@ -1,39 +1,24 @@
-"use client";
-
-import { useState } from "react";
-import { useDictionary } from "@/src/features/shared/components/dictionary-provider";
 import { portfolioData } from "@/src/features/shared/lib/portfolio-data";
+import type { Dictionary } from "@/src/features/shared/types/dictionaries";
+import { CopyEmailButton } from "./copy-email-button";
 import { SectionPrompt } from "./section-prompt";
 
-export function AboutCard() {
-  const dictionary = useDictionary();
-  const [copied, setCopied] = useState(false);
+type AboutCardProps = {
+  dictionary: Dictionary;
+};
 
-  async function handleCopy() {
-    try {
-      await navigator.clipboard.writeText(portfolioData.contact.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  }
-
+export function AboutCard({ dictionary }: AboutCardProps) {
   return (
     <section
       id="sobre-mi"
       className="w-full scroll-mt-28 space-y-3 md:scroll-mt-20 md:space-y-6"
       aria-labelledby="about-heading"
     >
-      <div>
-        <SectionPrompt
-          path={dictionary.sections.aboutPrompt}
-          command={dictionary.sections.aboutFile}
-        />
-        <h2 id="about-heading" className="sr-only">
-          {dictionary.nav.about}
-        </h2>
-      </div>
+      <SectionPrompt
+        id="about-heading"
+        path={dictionary.sections.aboutPrompt}
+        command={dictionary.sections.aboutFile}
+      />
 
       <div className="rounded-xl border border-outline-variant/60 bg-surface-container-high/60 p-4 shadow-md md:p-6">
         <div className="flex flex-col items-center gap-4 md:grid md:grid-cols-12 md:items-center md:gap-6">
@@ -48,17 +33,17 @@ export function AboutCard() {
               <span className="mt-2 font-mono text-xs font-medium text-secondary">
                 {portfolioData.name} {portfolioData.lastName}
               </span>
-              <span className="mt-1 font-mono text-[10px] text-outline md:text-[11px]">
+              <span className="mt-1 font-mono text-[11px] text-outline">
                 portrait.pending
               </span>
             </div>
           </div>
 
           <div className="w-full space-y-2 md:col-span-8 md:space-y-3">
-            <div className="font-mono text-xs font-semibold text-tertiary-fixed-dim">
+            <p className="font-mono text-xs font-semibold text-tertiary-fixed-dim">
               {dictionary.about.role}
-            </div>
-            <p className="max-w-[70ch] font-sans text-xs leading-relaxed text-on-surface md:text-base">
+            </p>
+            <p className="max-w-[70ch] text-pretty font-sans text-sm leading-relaxed text-on-surface md:text-base">
               {dictionary.about.bio}
             </p>
 
@@ -81,19 +66,15 @@ export function AboutCard() {
               <span className="hidden text-outline md:inline" aria-hidden="true">
                 ·
               </span>
-              <span className="text-secondary">
-                tz: {portfolioData.timezone}
-              </span>
+              <span className="text-secondary">tz: {portfolioData.timezone}</span>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1 md:pt-2">
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="min-h-11 rounded bg-primary px-4 py-2 font-mono text-[13px] font-semibold text-on-primary transition-colors hover:bg-primary-container"
-              >
-                {copied ? dictionary.contact.copied : dictionary.contact.copy}
-              </button>
+              <CopyEmailButton
+                email={portfolioData.contact.email}
+                copyLabel={dictionary.contact.copy}
+                copiedLabel={dictionary.contact.copied}
+              />
               <a
                 href={portfolioData.contact.linkedinUrl}
                 target="_blank"
@@ -101,11 +82,11 @@ export function AboutCard() {
                 className="inline-flex min-h-11 items-center font-mono text-xs text-secondary transition-colors hover:text-on-surface"
               >
                 {dictionary.contact.linkedin}
-                <span className="sr-only"> (opens in new tab)</span>
+                <span className="sr-only"> {dictionary.nav.newTab}</span>
               </a>
               <a
                 href={`mailto:${portfolioData.contact.email}`}
-                className="inline-flex min-h-11 items-center font-mono text-xs text-on-surface-variant transition-colors hover:text-secondary"
+                className="inline-flex min-h-11 items-center break-all font-mono text-xs text-on-surface-variant transition-colors hover:text-secondary"
               >
                 {portfolioData.contact.email}
               </a>

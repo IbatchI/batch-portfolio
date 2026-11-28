@@ -5,7 +5,12 @@
     "stack": "~/stack",
     "about": "~/about",
     "localeEs": "es",
-    "localeEn": "en"
+    "localeEn": "en",
+    "language": "Language",
+    "skipToContent": "Skip to content",
+    "primary": "Primary",
+    "sections": "Sections",
+    "newTab": "(opens in new tab)"
   },
   "hero": {
     "whoami": "whoami",

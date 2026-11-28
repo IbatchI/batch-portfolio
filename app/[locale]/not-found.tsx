@@ -1,13 +1,12 @@
-import { headers } from 'next/headers'
-import { getDictionary } from '@/src/features/shared/lib/get-dictionary'
-import { getPreferredLocale } from '@/src/features/shared/lib/get-preferred-locale'
-import { NotFoundClient } from '@/src/features/shared/components/not-found-client'
+import { getDictionary } from "@/src/features/shared/lib/get-dictionary";
+import { LOCALES } from "@/src/features/shared/lib/get-preferred-locale";
+import { LocalizedNotFound } from "@/src/features/shared/components/localized-not-found";
 
 export default async function NotFound() {
-  const headersList = await headers()
-  const acceptLanguage = headersList.get('accept-language') ?? ''
-  const locale = getPreferredLocale(acceptLanguage)
-  const dictionary = await getDictionary(locale)
+  const dictionaries = await Promise.all(LOCALES.map((locale) => getDictionary(locale)));
+  const copyByLocale = Object.fromEntries(
+    LOCALES.map((locale, index) => [locale, dictionaries[index].notFound])
+  );
 
-  return <NotFoundClient notFound={dictionary.notFound} />
+  return <LocalizedNotFound copyByLocale={copyByLocale} />;
 }

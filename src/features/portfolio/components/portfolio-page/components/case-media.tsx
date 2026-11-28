@@ -6,9 +6,15 @@ type CaseMediaProps = {
   project: FlattenedProject;
   period: string;
   achievements: Dictionary["experience"]["achievements"];
+  newTabLabel: string;
 };
 
-export function CaseMedia({ project, period, achievements }: CaseMediaProps) {
+export function CaseMedia({
+  project,
+  period,
+  achievements,
+  newTabLabel,
+}: CaseMediaProps) {
   const host = project.url
     ? project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")
     : `${project.slug}.local`;
@@ -17,8 +23,11 @@ export function CaseMedia({ project, period, achievements }: CaseMediaProps) {
 
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant/60 bg-surface-container-lowest shadow-inner">
-      <div className="flex h-6 items-center gap-1.5 border-b border-outline-variant/40 bg-surface-dim px-2.5 md:h-7 md:px-3">
-        <div className="flex gap-1" aria-hidden="true">
+      <div
+        className="flex h-6 items-center gap-1.5 border-b border-outline-variant/40 bg-surface-dim px-2.5 md:h-7 md:px-3"
+        aria-hidden="true"
+      >
+        <div className="flex gap-1">
           <span className="size-2 rounded-full bg-surface-variant" />
           <span className="size-2 rounded-full bg-surface-variant" />
         </div>
@@ -46,20 +55,20 @@ export function CaseMedia({ project, period, achievements }: CaseMediaProps) {
           ))}
         </ul>
 
-        <div className="rounded border border-outline-variant/40 bg-surface-variant/40 p-2.5 text-[11px]">
+        <div className="rounded border border-outline-variant/40 bg-surface-variant/40 text-[11px]">
           {project.url ? (
             <a
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-secondary transition-colors hover:text-on-surface"
+              className="flex min-h-10 items-center gap-1.5 px-2.5 text-secondary transition-colors hover:text-on-surface"
             >
               <span className="truncate">{host}</span>
               <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
-              <span className="sr-only">(opens in new tab)</span>
+              <span className="sr-only">{newTabLabel}</span>
             </a>
           ) : (
-            <span className="text-on-surface-variant">
+            <span className="block p-2.5 text-on-surface-variant">
               engine: {project.windowMeta}
             </span>
           )}

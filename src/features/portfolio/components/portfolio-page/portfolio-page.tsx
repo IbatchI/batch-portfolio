@@ -1,7 +1,6 @@
-"use client";
-
-import { useDictionary } from "@/src/features/shared/components/dictionary-provider";
+import type { Locale } from "@/src/features/shared/lib/get-preferred-locale";
 import { getFeaturedProjects } from "@/src/features/shared/lib/portfolio-data";
+import type { Dictionary } from "@/src/features/shared/types/dictionaries";
 import { AboutCard } from "./components/about-card";
 import { CareerLog } from "./components/career-log";
 import { FeaturedCase } from "./components/featured-case";
@@ -12,17 +11,31 @@ import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
 import { StackGrid } from "./components/stack-grid";
 
-export function PortfolioPage() {
-  const dictionary = useDictionary();
+type PortfolioPageProps = {
+  locale: Locale;
+  dictionary: Dictionary;
+};
+
+export function PortfolioPage({ locale, dictionary }: PortfolioPageProps) {
   const featured = getFeaturedProjects();
 
   return (
     <div className="min-h-dvh bg-surface-container text-on-surface">
-      <SiteHeader />
-      <main className="w-full bg-surface-container pt-[5.5rem] md:pt-14">
+      <a
+        href="#contenido"
+        className="sr-only z-[60] rounded bg-primary px-4 py-2 font-mono text-sm font-semibold text-on-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        {dictionary.nav.skipToContent}
+      </a>
+      <SiteHeader locale={locale} nav={dictionary.nav} />
+      <main
+        id="contenido"
+        tabIndex={-1}
+        className="w-full bg-surface-container pt-24 outline-none md:pt-14"
+      >
         <div className="mx-auto min-h-[calc(100vh-3.5rem)] max-w-[1120px] px-4 md:px-8">
           <div className="flex w-full flex-col gap-8 pb-10 md:gap-10">
-            <HeroTerminal />
+            <HeroTerminal dictionary={dictionary} featured={featured} />
 
             <section
               id="trabajo"
@@ -31,33 +44,35 @@ export function PortfolioPage() {
             >
               <div className="space-y-1">
                 <SectionPrompt
+                  id="work-heading"
                   path={dictionary.sections.workPrompt}
                   branch={dictionary.sections.workBranch}
                   checked
                 />
-                <h2 id="work-heading" className="sr-only">
-                  {dictionary.sections.workPrompt}
-                </h2>
-                <p className="max-w-[70ch] font-sans text-xs leading-relaxed text-on-surface-variant md:text-lg md:text-on-surface">
+                <p className="max-w-[70ch] font-sans text-sm leading-relaxed text-on-surface-variant md:text-lg md:text-on-surface">
                   {dictionary.sections.workIntro}
                 </p>
               </div>
 
               <div className="space-y-6 md:space-y-10">
                 {featured.map((project) => (
-                  <FeaturedCase key={project.slug} project={project} />
+                  <FeaturedCase
+                    key={project.slug}
+                    project={project}
+                    dictionary={dictionary}
+                  />
                 ))}
               </div>
             </section>
 
-            <ProjectsArchive />
-            <CareerLog />
-            <StackGrid />
-            <AboutCard />
+            <ProjectsArchive dictionary={dictionary} />
+            <CareerLog dictionary={dictionary} />
+            <StackGrid dictionary={dictionary} />
+            <AboutCard dictionary={dictionary} />
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter newTabLabel={dictionary.nav.newTab} />
     </div>
   );
 }

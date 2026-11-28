@@ -1,8 +1,9 @@
 "use client";
 
-import { useDictionary } from "@/src/features/shared/components/dictionary-provider";
+import type { Locale } from "@/src/features/shared/lib/get-preferred-locale";
 import { portfolioData } from "@/src/features/shared/lib/portfolio-data";
 import { cn } from "@/src/features/shared/lib/utils";
+import type { NavLabels } from "@/src/features/shared/types/dictionaries";
 import {
   useActiveSection,
   type SectionId,
@@ -20,9 +21,17 @@ const NAV_ITEMS: {
   { id: "sobre-mi", labelKey: "about" },
 ];
 
-export function SiteHeader() {
-  const dictionary = useDictionary();
+type SiteHeaderProps = {
+  locale: Locale;
+  nav: NavLabels;
+};
+
+export function SiteHeader({ locale, nav }: SiteHeaderProps) {
   const activeSection = useActiveSection();
+
+  function isActive(id: SectionId) {
+    return activeSection === id || (id === "trabajo" && activeSection === "archivo");
+  }
 
   return (
     <header className="fixed top-0 z-50 w-full border-b border-outline-variant/70 bg-surface-container/95 pt-[env(safe-area-inset-top)] backdrop-blur-md">
@@ -35,11 +44,9 @@ export function SiteHeader() {
           </div>
           <a
             href="#trabajo"
-            className="flex items-center font-mono text-xs font-medium tracking-tight transition-opacity hover:opacity-80 md:text-[13px]"
+            className="flex min-h-10 items-center font-mono text-xs font-medium tracking-tight transition-opacity hover:opacity-80 md:text-[13px]"
           >
-            <span className="text-secondary">
-              {portfolioData.handle}@portfolio
-            </span>
+            <span className="text-secondary">{portfolioData.handle}@portfolio</span>
             <span className="text-on-surface-variant">:</span>
             <span className="text-primary-container">~</span>
             <span className="text-on-surface-variant">$</span>
@@ -47,38 +54,34 @@ export function SiteHeader() {
         </div>
 
         <div className="flex items-center gap-2 md:gap-6">
-          <nav
-            className="hidden items-center gap-1 md:flex md:gap-2"
-            aria-label="Primary"
-          >
-            {NAV_ITEMS.map((item) => {
-              const isActive =
-                activeSection === item.id ||
-                (item.id === "trabajo" && activeSection === "archivo");
-              return (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  aria-current={isActive ? "page" : undefined}
-                  className={cn(
-                    "rounded px-1.5 py-1 font-mono text-xs transition-colors",
-                    isActive
-                      ? "font-bold text-primary"
-                      : "text-on-surface-variant hover:text-on-surface"
-                  )}
-                >
-                  {dictionary.nav[item.labelKey]}
-                </a>
-              );
-            })}
+          <nav className="hidden items-center gap-1 md:flex md:gap-2" aria-label={nav.primary}>
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                aria-current={isActive(item.id) ? "location" : undefined}
+                className={cn(
+                  "inline-flex min-h-10 items-center rounded px-1.5 font-mono text-xs transition-colors",
+                  isActive(item.id)
+                    ? "font-bold text-primary"
+                    : "text-on-surface-variant hover:text-on-surface"
+                )}
+              >
+                {nav[item.labelKey]}
+              </a>
+            ))}
           </nav>
 
-          <div className="flex items-center gap-1.5 md:gap-2">
-            <LocaleSwitcher />
+          <div className="flex items-center gap-1 md:gap-2">
+            <LocaleSwitcher
+              locale={locale}
+              labels={{ es: nav.localeEs, en: nav.localeEn }}
+              label={nav.language}
+            />
             <a
               href="#sobre-mi"
-              className="inline-flex size-8 items-center justify-center transition-opacity hover:opacity-90 md:size-9"
-              aria-label={dictionary.nav.about}
+              className="inline-flex size-11 items-center justify-center transition-opacity hover:opacity-90"
+              aria-label={nav.about}
             >
               <BatmanMark className="size-7 md:size-8" />
             </a>
@@ -87,38 +90,30 @@ export function SiteHeader() {
       </div>
 
       <nav
-        className="flex items-center gap-1 overflow-x-auto px-3 pb-2 md:hidden"
-        aria-label="Sections"
+        className="flex items-center gap-0.5 overflow-x-auto px-2.5 pb-1 [scrollbar-width:none] md:hidden"
+        aria-label={nav.sections}
       >
-        {NAV_ITEMS.map((item, index) => {
-          const isActive =
-            activeSection === item.id ||
-            (item.id === "trabajo" && activeSection === "archivo");
-          return (
-            <div key={item.id} className="flex items-center gap-1">
-              {index > 0 ? (
-                <span
-                  className="font-mono text-xs text-outline-variant"
-                  aria-hidden="true"
-                >
-                  /
-                </span>
-              ) : null}
-              <a
-                href={`#${item.id}`}
-                aria-current={isActive ? "page" : undefined}
-                className={cn(
-                  "whitespace-nowrap rounded px-2 py-1 font-mono text-xs font-medium transition-colors",
-                  isActive
-                    ? "bg-surface-container font-bold text-primary"
-                    : "text-on-surface-variant hover:text-on-surface"
-                )}
-              >
-                {dictionary.nav[item.labelKey]}
-              </a>
-            </div>
-          );
-        })}
+        {NAV_ITEMS.map((item, index) => (
+          <div key={item.id} className="flex items-center gap-0.5">
+            {index > 0 ? (
+              <span className="font-mono text-xs text-outline-variant" aria-hidden="true">
+                /
+              </span>
+            ) : null}
+            <a
+              href={`#${item.id}`}
+              aria-current={isActive(item.id) ? "location" : undefined}
+              className={cn(
+                "inline-flex min-h-10 items-center whitespace-nowrap rounded px-1.5 font-mono text-xs font-medium transition-colors",
+                isActive(item.id)
+                  ? "bg-surface-container-high font-bold text-primary"
+                  : "text-on-surface-variant hover:text-on-surface"
+              )}
+            >
+              {nav[item.labelKey]}
+            </a>
+          </div>
+        ))}
       </nav>
     </header>
   );

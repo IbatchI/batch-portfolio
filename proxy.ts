@@ -3,7 +3,6 @@ import type { NextRequest } from "next/server";
 import {
   LOCALES,
   getPreferredLocale,
-  isValidLocale,
 } from "@/src/features/shared/lib/get-preferred-locale";
 
 const PUBLIC_FILE = /\.(.*)$/;
@@ -19,8 +18,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Skip rewriting if locale is already in the URL.
-  // Rewriting here would cause an infinite loop with the rewrite below.
+  // Rewriting a path that already has a locale would loop forever.
   const hasLocale = LOCALES.some(
     (locale) =>
       pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
@@ -30,9 +28,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // No locale in URL — detect from accept-language and rewrite internally
-  const acceptLanguage = request.headers.get("accept-language") ?? "";
-  const locale = getPreferredLocale(acceptLanguage);
+  const locale = getPreferredLocale(request.headers.get("accept-language") ?? "");
 
   const url = request.nextUrl.clone();
   url.pathname = `/${locale}${pathname}`;
