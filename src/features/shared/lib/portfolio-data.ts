@@ -1,6 +1,7 @@
 export const portfolioData = {
   name: "Lucas",
   lastName: "Hernandez",
+  fullName: "Lucas Mateo Hernandez",
   title: "Frontend Developer",
   handle: "lucas",
   timezone: "ART (UTC-3)",
@@ -309,6 +310,8 @@ export const portfolioData = {
     email: "lucashernandez904@gmail.com",
     linkedin: "linkedin.com/in/lucasmateohernandez",
     linkedinUrl: "https://www.linkedin.com/in/lucasmateohernandez",
+    instagram: "hernandez.lucas",
+    instagramUrl: "https://www.instagram.com/hernandez.lucas",
   },
 } as const;
 
