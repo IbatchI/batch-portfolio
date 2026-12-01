@@ -83,11 +83,16 @@ export function HeroTerminal({ dictionary, featured }: HeroTerminalProps) {
                 <path d="M9.2 1.2 5.8 7.1h3.1L6.4 14.8l5.6-7.4H8.7L11.5 1.2H9.2Z" />
               </svg>
               <span>{dictionary.hero.ready}</span>
-              <span className="animate-cursor text-sm font-bold leading-none text-primary">
-                █
-              </span>
             </div>
           </div>
+        </div>
+
+        <div className="flex items-center gap-2" aria-hidden="true">
+          <span className="font-bold text-primary">{portfolioData.handle}</span>
+          <span className="text-tertiary-fixed-dim">❯</span>
+          <span className="animate-cursor text-sm font-bold leading-none text-primary">
+            █
+          </span>
         </div>
       </TerminalWindow>
     </section>
