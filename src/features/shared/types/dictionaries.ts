@@ -17,17 +17,13 @@ export interface AchievementLabels {
   i18n: string;
   animations: string;
   performance: string;
-  monorepo: string;
-  mobile: string;
   testing: string;
   cicd: string;
   formValidation: string;
-  containerization: string;
   codeQuality: string;
   dashboardArchitecture: string;
   rbacMiddleware: string;
   multiCurrency: string;
-  reportDownloads: string;
   mobileDetection: string;
   e2eLeadership: string;
   featureArchitecture: string;
@@ -38,15 +34,10 @@ export interface AchievementLabels {
   crossFeature: string;
   complexForms: string;
   businessValidations: string;
-  multipartIntegration: string;
-  multiEndpoint: string;
   roleBasedFlows: string;
-  uxConsistency: string;
   componentReuse: string;
   asyncErrorHandling: string;
   mobileFromScratch: string;
-  tiktokUx: string;
-  curatedFeed: string;
   scalableMobileArch: string;
   videoStreaming: string;
   multiProfileOnboarding: string;
@@ -95,12 +86,9 @@ export interface SectionLabels {
   workBranch: string;
   workIntro: string;
   archivePrompt: string;
-  archiveTitle: string;
   archiveHint: string;
   careerPrompt: string;
-  careerCommand: string;
   stackPrompt: string;
-  stackCommand: string;
   aboutPrompt: string;
   aboutFile: string;
 }
@@ -122,8 +110,6 @@ export interface AboutLabels {
 export interface ContactLabels {
   copy: string;
   copied: string;
-  email: string;
-  phone: string;
   linkedin: string;
 }
 

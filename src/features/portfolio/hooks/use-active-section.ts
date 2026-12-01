@@ -39,5 +39,3 @@ export function useActiveSection(defaultId: SectionId = "trabajo") {
 
   return activeSection;
 }
-
-export { SECTION_IDS };

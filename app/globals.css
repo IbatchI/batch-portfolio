@@ -1,20 +1,12 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
-
-@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #121221;
-  --foreground: #e3e0f7;
-
   --surface: #121221;
   --surface-dim: #121221;
-  --surface-bright: #383849;
   --surface-container-lowest: #0d0d1c;
   --surface-container-low: #1a1a2a;
   --surface-container: #1e1e2e;
   --surface-container-high: #292839;
-  --surface-container-highest: #333344;
   --surface-variant: #333344;
 
   --on-surface: #e3e0f7;
@@ -22,35 +14,19 @@
 
   --primary: #c5ffbf;
   --primary-container: #a6e3a1;
-  --primary-foreground: #00390c;
   --on-primary: #00390c;
 
   --secondary: #87d5c8;
-  --secondary-foreground: #00201c;
-  --secondary-container: #02655b;
 
-  --tertiary: #ffecef;
   --tertiary-container: #ffc5d2;
   --tertiary-fixed-dim: #ffb1c4;
 
-  --muted: #292839;
-  --muted-foreground: #c1c9bc;
-
-  --card: #292839;
-  --card-foreground: #e3e0f7;
-
-  --popover: #1e1e2e;
-  --popover-foreground: #e3e0f7;
-
   --border: #41493f;
-  --input: #333344;
   --ring: #c5ffbf;
 
   --outline: #8b9387;
   --outline-variant: #41493f;
 
-  --destructive: #ffb4ab;
-  --destructive-foreground: #690005;
   --error: #ffb4ab;
 
   --radius: 0.25rem;
@@ -60,42 +36,25 @@
   --font-sans: var(--font-plus-jakarta), 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-dim: var(--surface-dim);
-  --color-surface-bright: var(--surface-bright);
   --color-surface-container-lowest: var(--surface-container-lowest);
   --color-surface-container-low: var(--surface-container-low);
   --color-surface-container: var(--surface-container);
   --color-surface-container-high: var(--surface-container-high);
-  --color-surface-container-highest: var(--surface-container-highest);
   --color-surface-variant: var(--surface-variant);
   --color-on-surface: var(--on-surface);
   --color-on-surface-variant: var(--on-surface-variant);
   --color-primary: var(--primary);
   --color-primary-container: var(--primary-container);
-  --color-primary-foreground: var(--primary-foreground);
   --color-on-primary: var(--on-primary);
   --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary-container: var(--secondary-container);
-  --color-tertiary: var(--tertiary);
   --color-tertiary-container: var(--tertiary-container);
   --color-tertiary-fixed-dim: var(--tertiary-fixed-dim);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-border: var(--border);
-  --color-input: var(--input);
   --color-ring: var(--ring);
   --color-outline: var(--outline);
   --color-outline-variant: var(--outline-variant);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-error: var(--error);
 
   --radius-sm: calc(var(--radius) - 2px);

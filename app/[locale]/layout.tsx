@@ -88,7 +88,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className="dark bg-surface-container"
+      className="bg-surface-container"
       data-scroll-behavior="smooth"
     >
       <body

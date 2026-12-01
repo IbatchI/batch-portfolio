@@ -9,8 +9,6 @@ export const portfolioData = {
     {
       company: "Mindata",
       period: "May 2026 - Presente",
-      status: "active" as const,
-      logo: "/experience/mindata-logo.svg",
       commitHash: "c0ffee1",
       projects: [
         {
@@ -33,7 +31,6 @@ export const portfolioData = {
     {
       company: "Midas Consultores",
       period: "May 2021 - Abr 2026",
-      status: "complete" as const,
       commitHash: "8f12a4c",
       projects: [
         {
@@ -179,8 +176,6 @@ export const portfolioData = {
     {
       company: "Caramel Point",
       period: "Dic 2024 - Apr 2025",
-      status: "complete" as const,
-      logo: "/experience/caramel-point.png",
       commitHash: "5d83b10",
       projects: [
         {
@@ -254,7 +249,6 @@ export const portfolioData = {
     {
       company: "Agripay",
       period: "Sep 2021 - May 2022",
-      status: "complete" as const,
       commitHash: "1a9e772",
       projects: [
         {
@@ -279,30 +273,22 @@ export const portfolioData = {
   ],
 
   skillsCatalog: [
-    { id: "react", name: "React", icon: "/skills/react.svg" },
-    { id: "nextjs", name: "Next.js", icon: "/skills/nextjs.svg", invert: true },
-    { id: "typescript", name: "TypeScript", icon: "/skills/typescript.svg" },
-    { id: "javascript", name: "JavaScript", icon: "/skills/javascript.svg" },
-    { id: "tailwind", name: "Tailwind CSS", icon: "/skills/tailwind.svg" },
-    { id: "git", name: "Git", icon: "/skills/git.svg" },
-    { id: "github", name: "GitHub", icon: "/skills/github.svg" },
-    { id: "gitlab", name: "GitLab", icon: "/skills/gitlab.svg" },
-    { id: "reactNative", name: "React Native", icon: "/skills/reactnative.svg" },
-    { id: "storybook", name: "Storybook", icon: "/skills/storybook.svg" },
-    {
-      id: "testingLibrary",
-      name: "React Testing Library",
-      icon: "/skills/testing-library.svg",
-    },
-    { id: "vitest", name: "Vitest", icon: "/skills/vitest.svg" },
-    { id: "reactQuery", name: "React Query", icon: "/skills/react-query.svg" },
-    { id: "zustand", name: "Zustand", icon: "/skills/zustand.png" },
-    { id: "zod", name: "Zod", icon: "/skills/zod.svg" },
-    {
-      id: "reactHookForm",
-      name: "React Hook Form",
-      icon: "/skills/react-hook-form.svg",
-    },
+    { id: "react", name: "React" },
+    { id: "nextjs", name: "Next.js" },
+    { id: "typescript", name: "TypeScript" },
+    { id: "javascript", name: "JavaScript" },
+    { id: "tailwind", name: "Tailwind CSS" },
+    { id: "git", name: "Git" },
+    { id: "github", name: "GitHub" },
+    { id: "gitlab", name: "GitLab" },
+    { id: "reactNative", name: "React Native" },
+    { id: "storybook", name: "Storybook" },
+    { id: "testingLibrary", name: "React Testing Library" },
+    { id: "vitest", name: "Vitest" },
+    { id: "reactQuery", name: "React Query" },
+    { id: "zustand", name: "Zustand" },
+    { id: "zod", name: "Zod" },
+    { id: "reactHookForm", name: "React Hook Form" },
   ] as const,
 
   stackGroups: {
@@ -321,13 +307,10 @@ export const portfolioData = {
 
   contact: {
     email: "lucashernandez904@gmail.com",
-    phone: "+54 9 2302 354906",
     linkedin: "linkedin.com/in/lucasmateohernandez",
     linkedinUrl: "https://www.linkedin.com/in/lucasmateohernandez",
   },
 } as const;
-
-export type ExperienceStatus = "active" | "complete";
 
 export type ProjectKey =
   (typeof portfolioData.experience)[number]["projects"][number]["key"];
@@ -343,7 +326,6 @@ export type FlattenedProject = {
   tech: readonly string[];
   company: string;
   period: string;
-  logo?: string;
 };
 
 export function getAllProjects(): FlattenedProject[] {
@@ -353,7 +335,6 @@ export function getAllProjects(): FlattenedProject[] {
       url: "url" in project ? project.url : undefined,
       company: job.company,
       period: job.period,
-      logo: "logo" in job ? job.logo : undefined,
     }))
   );
 }
