@@ -44,7 +44,9 @@ export function TerminalWindow({
           ) : null}
         </div>
       </div>
-      <div className={cn("p-3.5 md:p-6", bodyClassName)}>{children}</div>
+      <div data-terminal-surface="" className={cn("p-3.5 md:p-6", bodyClassName)}>
+        {children}
+      </div>
     </div>
   );
 }

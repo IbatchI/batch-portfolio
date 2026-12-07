@@ -30,7 +30,7 @@ export function HeroTerminal({ dictionary, featured }: HeroTerminalProps) {
         }
         meta="utf-8"
         className="bg-surface-container-high/70"
-        bodyClassName="space-y-3 font-mono text-sm md:space-y-4"
+        bodyClassName="cursor-text space-y-3 font-mono text-sm md:space-y-4"
       >
         <div className="flex flex-wrap items-center gap-2" aria-hidden="true">
           <span className="font-bold text-secondary">{portfolioData.handle}</span>

@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useId,
   useRef,
   useState,
@@ -52,6 +53,22 @@ export function TerminalPrompt({
   }));
   const preview = previewTerminalInput(value, sections);
   const atEnd = caret === value.length;
+
+  useEffect(() => {
+    const surface = inputRef.current?.closest("[data-terminal-surface]");
+    if (!surface) return;
+
+    function focusFromSurface(event: Event) {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest("a, button, input, textarea, select, label")) return;
+      event.preventDefault();
+      inputRef.current?.focus();
+    }
+
+    surface.addEventListener("mousedown", focusFromSurface);
+    return () => surface.removeEventListener("mousedown", focusFromSurface);
+  }, []);
 
   function syncCaret(element: HTMLInputElement) {
     setCaret(element.selectionStart ?? value.length);
@@ -125,14 +142,7 @@ export function TerminalPrompt({
         </div>
       ))}
 
-      <div
-        className="cursor-text"
-        onMouseDown={(event) => {
-          if (event.target instanceof HTMLInputElement) return;
-          event.preventDefault();
-          inputRef.current?.focus();
-        }}
-      >
+      <div className="cursor-text">
         <label className="sr-only" htmlFor={inputId}>
           {commandLabel}
         </label>
