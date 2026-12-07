@@ -19,7 +19,10 @@
     "lsWork": "ls -1 work/",
     "ready": "ready",
     "session": "session :: zsh",
-    "directoriesFound": "{count} directories found"
+    "directoriesFound": "{count} directories found",
+    "commandLabel": "Command",
+    "commandNotFound": "zsh: command not found: {command}",
+    "noSuchDirectory": "cd: no such file or directory: {path}"
   },
   "sections": {
     "workPrompt": "~/work",

@@ -80,6 +80,9 @@ export interface HeroLabels {
   ready: string;
   session: string;
   directoriesFound: string;
+  commandLabel: string;
+  commandNotFound: string;
+  noSuchDirectory: string;
 }
 
 export interface SectionLabels {

@@ -89,7 +89,6 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       className="bg-surface-container"
-      data-scroll-behavior="smooth"
     >
       <body
         className={`${plusJakarta.variable} ${jetbrainsMono.variable} font-sans antialiased`}

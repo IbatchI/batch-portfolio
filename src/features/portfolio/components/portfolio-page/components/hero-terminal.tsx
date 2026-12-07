@@ -3,6 +3,7 @@ import {
   type FlattenedProject,
 } from "@/src/features/shared/lib/portfolio-data";
 import type { Dictionary } from "@/src/features/shared/types/dictionaries";
+import { TerminalPrompt } from "./terminal-prompt";
 import { TerminalWindow } from "./terminal-window";
 
 type HeroTerminalProps = {
@@ -32,9 +33,9 @@ export function HeroTerminal({ dictionary, featured }: HeroTerminalProps) {
         bodyClassName="space-y-3 font-mono text-sm md:space-y-4"
       >
         <div className="flex flex-wrap items-center gap-2" aria-hidden="true">
-          <span className="font-bold text-primary">{portfolioData.handle}</span>
+          <span className="font-bold text-secondary">{portfolioData.handle}</span>
           <span className="text-tertiary-fixed-dim">❯</span>
-          <span className="font-medium text-secondary">{dictionary.hero.whoami}</span>
+          <span className="font-medium text-primary">{dictionary.hero.whoami}</span>
         </div>
 
         <div className="max-w-[70ch] py-0.5 md:py-1">
@@ -50,9 +51,9 @@ export function HeroTerminal({ dictionary, featured }: HeroTerminalProps) {
         </div>
 
         <div className="flex items-center gap-2 pt-0.5" aria-hidden="true">
-          <span className="font-bold text-primary">{portfolioData.handle}</span>
+          <span className="font-bold text-secondary">{portfolioData.handle}</span>
           <span className="text-tertiary-fixed-dim">❯</span>
-          <span className="font-medium text-secondary">{dictionary.hero.lsWork}</span>
+          <span className="font-medium text-primary">{dictionary.hero.lsWork}</span>
         </div>
 
         <div className="flex flex-col gap-3 pt-0.5">
@@ -87,13 +88,13 @@ export function HeroTerminal({ dictionary, featured }: HeroTerminalProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-2" aria-hidden="true">
-          <span className="font-bold text-primary">{portfolioData.handle}</span>
-          <span className="text-tertiary-fixed-dim">❯</span>
-          <span className="animate-cursor text-sm font-bold leading-none text-primary">
-            █
-          </span>
-        </div>
+        <TerminalPrompt
+          handle={portfolioData.handle}
+          nav={dictionary.nav}
+          commandLabel={dictionary.hero.commandLabel}
+          commandNotFound={dictionary.hero.commandNotFound}
+          noSuchDirectory={dictionary.hero.noSuchDirectory}
+        />
       </TerminalWindow>
     </section>
   );
