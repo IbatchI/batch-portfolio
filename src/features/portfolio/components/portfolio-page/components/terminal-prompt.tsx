@@ -5,16 +5,17 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
-  type ReactNode,
 } from "react";
 import type { NavLabels } from "@/src/features/shared/types/dictionaries";
 import { NAV_ITEMS } from "./site-header";
+import { ShellLine } from "./shell-line";
 import {
   COMMANDS,
   previewTerminalInput,
   runTerminalInput,
   type TerminalSection,
 } from "./terminal-input";
+import { TerminalPainted } from "./terminal-painted";
 
 type HistoryEntry = {
   id: number;
@@ -109,7 +110,7 @@ export function TerminalPrompt({
       {history.map((entry) => (
         <div key={entry.id} className="space-y-1">
           <ShellLine handle={handle}>
-            <Painted input={entry.input} sections={sections} />
+            <TerminalPainted input={entry.input} sections={sections} />
           </ShellLine>
           {entry.error ? (
             <p role="alert" className="font-mono text-sm text-error">
@@ -161,7 +162,7 @@ export function TerminalPrompt({
               onClick={(event) => syncCaret(event.currentTarget)}
               onSelect={(event) => syncCaret(event.currentTarget)}
             />
-            <Painted
+            <TerminalPainted
               input={value}
               sections={sections}
               ghost={preview.ghost}
@@ -180,72 +181,5 @@ export function TerminalPrompt({
         </ShellLine>
       </div>
     </div>
-  );
-}
-
-function ShellLine({
-  handle,
-  children,
-}: {
-  handle: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="font-bold text-secondary">{handle}</span>
-      <span className="text-tertiary-fixed-dim">❯</span>
-      {children}
-    </div>
-  );
-}
-
-function Painted({
-  input,
-  sections,
-  ghost = "",
-  showCaret = false,
-}: {
-  input: string;
-  sections: TerminalSection[];
-  ghost?: string;
-  showCaret?: boolean;
-}) {
-  const preview = previewTerminalInput(input, sections);
-  const commandClass =
-    preview.tone === "invalid"
-      ? "text-error"
-      : preview.tone === "valid"
-        ? "text-primary"
-        : undefined;
-
-  return (
-    <span aria-hidden="true" className="pointer-events-none font-medium whitespace-pre">
-      <span className={commandClass}>{preview.command}</span>
-      {preview.arg !== null ? (
-        <span className="text-on-surface"> {preview.arg}</span>
-      ) : null}
-      <Ghost text={ghost} showCaret={showCaret} />
-    </span>
-  );
-}
-
-function Ghost({ text, showCaret }: { text: string; showCaret: boolean }) {
-  if (!showCaret && !text) return null;
-  if (!text) {
-    return <span className="animate-cursor text-primary">█</span>;
-  }
-
-  return (
-    <span className="text-on-surface-variant/50">
-      <span className="relative">
-        {text[0]}
-        {showCaret ? (
-          <span className="absolute inset-0 animate-cursor text-primary opacity-0 group-focus-within:opacity-100">
-            █
-          </span>
-        ) : null}
-      </span>
-      {text.slice(1)}
-    </span>
   );
 }
