@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ChevronRight, ExternalLink } from "lucide-react";
 import { getArchiveProjects } from "@/src/features/shared/lib/portfolio-data";
 import type { Dictionary } from "@/src/features/shared/types/dictionaries";
 import { SectionPrompt } from "./section-prompt";
@@ -30,7 +30,6 @@ export function ProjectsArchive({ dictionary }: ProjectsArchiveProps) {
             const job = dictionary.experience.jobs.find(
               (item) => item.company === project.company
             );
-            const title = entry?.name ?? project.key;
             const description = entry?.description ?? "";
             const period = job?.period ?? project.period;
             const host = project.url
@@ -40,29 +39,28 @@ export function ProjectsArchive({ dictionary }: ProjectsArchiveProps) {
             return (
               <li key={project.slug}>
                 <details className="group">
-                  <summary className="flex cursor-pointer list-none items-start gap-3 px-3.5 py-3.5 transition-colors hover:bg-surface-container/50 md:items-center md:px-6 md:py-4 [&::-webkit-details-marker]:hidden">
-                    <span
-                      className="mt-1 font-mono text-xs text-primary transition-transform group-open:rotate-90 motion-reduce:transition-none md:mt-0"
+                  <summary className="flex cursor-pointer list-none items-start gap-4 px-4 py-4 transition-colors hover:bg-surface-container/50 md:px-5 md:py-5 [&::-webkit-details-marker]:hidden">
+                    <ChevronRight
+                      className="mt-1 size-3.5 shrink-0 text-outline transition-transform duration-200 group-open:rotate-90 motion-reduce:transition-none"
                       aria-hidden="true"
-                    >
-                      ›
-                    </span>
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <span className="font-mono text-sm font-semibold text-on-surface">
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                        <span className="font-mono text-sm font-semibold tracking-tight text-on-surface">
                           {project.slug}/
                         </span>
-                        <span className="font-mono text-xs text-secondary">
-                          {project.company}
-                        </span>
-                        <span className="font-mono text-xs text-outline">
-                          {period}
-                        </span>
+                        <span className="font-mono text-xs text-outline">{period}</span>
                       </div>
-                      <p className="font-sans text-sm text-on-surface-variant">
-                        {title}
+                      <p className="mt-1 text-sm">
+                        <span className="text-secondary">{project.company}</span>
+                        {project.role ? (
+                          <>
+                            <span className="text-outline"> · </span>
+                            <span className="font-medium text-primary">{project.role}</span>
+                          </>
+                        ) : null}
                       </p>
-                      <div className="flex flex-wrap gap-1 pt-1">
+                      <div className="mt-3 flex flex-wrap gap-1">
                         {project.tech.slice(0, 4).map((tech) => (
                           <span
                             key={tech}
@@ -74,7 +72,7 @@ export function ProjectsArchive({ dictionary }: ProjectsArchiveProps) {
                       </div>
                     </div>
                   </summary>
-                  <div className="space-y-3 border-t border-outline-variant/30 bg-surface-container-low/40 px-3.5 py-3.5 md:px-6 md:py-4 md:pl-12">
+                  <div className="space-y-4 border-t border-outline-variant/40 bg-surface-container-low/40 px-4 py-4 pl-11 md:px-5 md:py-5 md:pl-12">
                     <p className="max-w-[70ch] text-pretty font-sans text-sm leading-relaxed text-on-surface">
                       {description}
                     </p>

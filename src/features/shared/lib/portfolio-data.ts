@@ -16,6 +16,7 @@ export const portfolioData = {
           key: "RIU Hotels Website",
           slug: "riu-hotels",
           featured: true,
+          role: "Senior Developer",
           windowFile: "riu-hotels.ts",
           windowMeta: "angular",
           url: "https://www.riu.com/es",
@@ -38,8 +39,9 @@ export const portfolioData = {
           key: "YClick",
           slug: "yclick",
           featured: true,
+          role: "Team lead",
           windowFile: "yclick-invest.tsx",
-          windowMeta: "typescript",
+          windowMeta: "react",
           url: "https://yclick-home.ypf.com/#/",
           achievements: [
             "teamLeadership",
@@ -59,6 +61,7 @@ export const portfolioData = {
           key: "CGI Capital Landing",
           slug: "cgi-capital-landing",
           featured: false,
+          role: "Team Lead",
           windowFile: "cgi-landing.tsx",
           windowMeta: "next.js",
           url: "https://www.cgi-capital.com/en",
@@ -85,6 +88,7 @@ export const portfolioData = {
           key: "CGI Capital Platform",
           slug: "cgi-capital-platform",
           featured: false,
+          role: "Team Lead",
           windowFile: "cgi-platform.tsx",
           windowMeta: "next.js",
           url: "https://plataforma.cgi-capital.com",
@@ -108,11 +112,13 @@ export const portfolioData = {
           ],
         },
         {
-          key: "Midas Filters Commerce",
-          slug: "midas-filters",
+          key: "Solivellas",
+          slug: "solivellas",
           featured: false,
-          windowFile: "midas-filters.tsx",
+          role: "Team Lead",
+          windowFile: "solivellas.tsx",
           windowMeta: "react",
+          url: "https://catalogo.simonsolivellas.com/login",
           achievements: [
             "teamLeadership",
             "e2eLeadership",
@@ -148,6 +154,7 @@ export const portfolioData = {
           key: "EDEMSA Contratistas",
           slug: "edemsa",
           featured: false,
+          role: "Team Lead",
           windowFile: "edemsa.tsx",
           windowMeta: "react",
           achievements: [
@@ -183,8 +190,9 @@ export const portfolioData = {
           key: "UP App",
           slug: "up-app",
           featured: true,
+          role: "Senior Developer",
           windowFile: "up-app-pipeline.tsx",
-          windowMeta: "react-native",
+          windowMeta: "expo/react native",
           achievements: [
             "mobileFromScratch",
             "scalableMobileArch",
@@ -218,8 +226,9 @@ export const portfolioData = {
           key: "Core DAO Ecosystem",
           slug: "core-dao",
           featured: true,
+          role: "Senior Developer",
           windowFile: "core-dao-webgl.ts",
-          windowMeta: "next.js",
+          windowMeta: "next",
           url: "https://coredao.org/",
           achievements: [
             "scrollStorytelling",
@@ -256,6 +265,7 @@ export const portfolioData = {
           key: "Agripay Back Office",
           slug: "agripay",
           featured: false,
+          role: "Front developer",
           windowFile: "agripay.ts",
           windowMeta: "angular",
           url: "https://agripay.ar/",
@@ -322,6 +332,7 @@ export type FlattenedProject = {
   key: string;
   slug: string;
   featured: boolean;
+  role?: string;
   windowFile: string;
   windowMeta: string;
   url?: string;

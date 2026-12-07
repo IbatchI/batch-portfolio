@@ -52,7 +52,8 @@
       },
       {
         "company": "Caramel Point",
-        "role": "Frontend · React · Next · React Native",
+        "role": "Freelance · React · Next · React Native",
+        "engagement": "Freelance",
         "period": "Dic 2024 - Apr 2025"
       },
       {
@@ -78,8 +79,8 @@
         "name": "CGI Capital - Investment Platform",
         "description": "Plataforma interna para gestión de portfolios de inversión. Selector multi-comitente, breakdown de portfolio por tipo de activo en tiempo real, historial de transacciones paginado y soporte multi-moneda (MEP, USD, ARS)."
       },
-      "Midas Filters Commerce": {
-        "name": "Catalogo de Filtros eCommerce",
+      "Solivellas": {
+        "name": "Solivellas",
         "description": "Lideré desde cero la reingeniería de un eCommerce de filtros y repuestos automotrices, definiendo arquitectura frontend, estándares técnicos y roadmap de implementación. Implementamos autenticación robusta, control de roles, catálogo, stock, carrito y flujo de compra completo, priorizando escalabilidad, mantenibilidad y calidad de código."
       },
       "EDEMSA Contratistas": {

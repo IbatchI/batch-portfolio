@@ -2,6 +2,7 @@ export interface JobEntry {
   company: string;
   role: string;
   period: string;
+  engagement?: string;
 }
 
 export interface ProjectEntry {

@@ -5,6 +5,7 @@ import type { FlattenedProject } from "@/src/features/shared/lib/portfolio-data"
 type CaseMediaProps = {
   project: FlattenedProject;
   period: string;
+  engagement?: string;
   achievements: Dictionary["experience"]["achievements"];
   newTabLabel: string;
 };
@@ -12,6 +13,7 @@ type CaseMediaProps = {
 export function CaseMedia({
   project,
   period,
+  engagement,
   achievements,
   newTabLabel,
 }: CaseMediaProps) {
@@ -37,8 +39,10 @@ export function CaseMedia({
       </div>
 
       <div className="flex flex-1 flex-col justify-between space-y-3 p-3 font-mono text-xs text-on-surface-variant/80 md:p-4">
-        <div className="flex items-center justify-between rounded border border-outline-variant/40 bg-surface-container-low px-3 py-2">
-          <span className="font-medium text-secondary">{project.company}</span>
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded border border-outline-variant/40 bg-surface-container-low px-3 py-2">
+          <span className="font-medium text-secondary">
+            {engagement ? `${project.company} · ${engagement}` : project.company}
+          </span>
           <span className="font-bold text-primary">{period}</span>
         </div>
 

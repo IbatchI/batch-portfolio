@@ -21,19 +21,18 @@ export function FeaturedCase({ project, dictionary }: FeaturedCaseProps) {
       id={project.slug}
       className="w-full scroll-mt-28 overflow-hidden rounded-xl border border-outline-variant/60 bg-surface-container-high/60 shadow-md md:scroll-mt-20"
     >
-      <div
-        className="flex h-8 items-center justify-between border-b border-outline-variant/60 bg-surface-dim/80 px-3 md:h-9 md:px-4"
-        aria-hidden="true"
-      >
-        <div className="flex items-center gap-1.5">
+      <div className="flex h-8 items-center justify-between gap-3 border-b border-outline-variant/60 bg-surface-dim/80 px-3 md:h-9 md:px-4">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="size-2.5 rounded-full bg-error/80" />
           <span className="size-2.5 rounded-full bg-tertiary-container/80" />
           <span className="size-2.5 rounded-full bg-primary/80" />
         </div>
-        <span className="font-mono text-[11px] font-medium text-on-surface-variant">
-          window: {project.windowFile}
+        <span className="truncate font-mono text-[11px] font-medium text-on-surface-variant">
+          {project.role}
         </span>
-        <span className="font-mono text-xs text-outline">{project.windowMeta}</span>
+        <span className="shrink-0 font-mono text-xs text-outline">
+          {project.windowMeta}
+        </span>
       </div>
 
       <div className="grid grid-cols-1 gap-4 p-3.5 md:gap-6 md:p-6 lg:grid-cols-12">
@@ -60,6 +59,7 @@ export function FeaturedCase({ project, dictionary }: FeaturedCaseProps) {
           <CaseMedia
             project={project}
             period={period}
+            engagement={job?.engagement}
             achievements={dictionary.experience.achievements}
             newTabLabel={dictionary.nav.newTab}
           />
