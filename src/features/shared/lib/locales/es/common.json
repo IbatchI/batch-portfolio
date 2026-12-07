@@ -33,8 +33,7 @@
     "aboutFile": "sobre-mi.md"
   },
   "about": {
-    "bio": "Soy Lucas, desarrollador frontend enfocado en precisión técnica, rendimiento y experiencia de usuario. Trabajo integrado a equipos de producto y en proyectos exigentes donde el detalle visual y la estabilidad no son negociables. Me apasiona el cruce entre diseño de interacción y código mantenible. Mendoza, remoto.",
-    "status": "status: available_for_architecture",
+    "bio": "Soy Lucas, desarrollador frontend enfocado en precisión técnica, rendimiento y experiencia de usuario. Trabajo integrado a equipos de producto y en proyectos exigentes donde el detalle visual y la estabilidad no son negociables. Me apasiona el cruce entre diseño de interacción y código mantenible.",
     "monogram": "LH",
     "role": "Lucas - Senior Frontend Developer"
   },
@@ -154,13 +153,8 @@
     "entries": [
       {
         "title": "Ingeniería en Sistemas",
-        "institution": "Universidad Tecnológica Nacional",
+        "institution": "Unlpam",
         "period": "2018 - 2023"
-      },
-      {
-        "title": "Certified React Developer",
-        "institution": "Meta",
-        "period": "2022"
       }
     ]
   },

@@ -4,7 +4,6 @@ export const portfolioData = {
   fullName: "Lucas Mateo Hernandez",
   title: "Frontend Developer",
   handle: "lucas",
-  timezone: "ART (UTC-3)",
 
   experience: [
     {

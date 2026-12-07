@@ -33,8 +33,7 @@
     "aboutFile": "about.md"
   },
   "about": {
-    "bio": "I'm Lucas, a frontend developer focused on technical precision, performance, and user experience. I work embedded in product teams and on demanding projects where visual detail and stability are non-negotiable. I'm passionate about the intersection of interaction design and maintainable code. Mendoza, remote.",
-    "status": "status: available_for_architecture",
+    "bio": "I'm Lucas, a frontend developer focused on technical precision, performance, and user experience. I work embedded in product teams and on demanding projects where visual detail and stability are non-negotiable. I'm passionate about the intersection of interaction design and maintainable code.",
     "monogram": "LH",
     "role": "Lucas - Senior Frontend Developer"
   },
@@ -154,13 +153,8 @@
     "entries": [
       {
         "title": "Systems Engineering",
-        "institution": "Universidad Tecnológica Nacional",
+        "institution": "Unlpam",
         "period": "2018 - 2023"
-      },
-      {
-        "title": "Certified React Developer",
-        "institution": "Meta",
-        "period": "2022"
       }
     ]
   },

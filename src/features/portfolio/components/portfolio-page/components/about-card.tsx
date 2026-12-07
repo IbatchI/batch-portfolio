@@ -59,16 +59,6 @@ export function AboutCard({ dictionary }: AboutCardProps) {
               ))}
             </ul>
 
-            <div className="flex flex-col gap-1 border-t border-outline-variant/40 pt-2 font-mono text-xs md:flex-row md:flex-wrap md:items-center md:gap-3 md:border-0 md:pt-1">
-              <span className="font-medium text-primary">
-                {dictionary.about.status}
-              </span>
-              <span className="hidden text-outline md:inline" aria-hidden="true">
-                ·
-              </span>
-              <span className="text-secondary">tz: {portfolioData.timezone}</span>
-            </div>
-
             <div className="flex flex-wrap items-center gap-3 pt-1 md:pt-2">
               <CopyEmailButton
                 email={portfolioData.contact.email}
