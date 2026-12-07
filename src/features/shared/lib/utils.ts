@@ -4,3 +4,11 @@ import { twMerge } from 'tailwind-merge'
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
+
+export function formatDisplayUrl(url: string) {
+  return url
+    .replace(/^https?:\/\//, "")
+    .replace(/#.*$/, "")
+    .replace(/\/(en|es)(?=\/|$)/g, "")
+    .replace(/\/$/, "")
+}

@@ -1,5 +1,6 @@
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { getArchiveProjects } from "@/src/features/shared/lib/portfolio-data";
+import { formatDisplayUrl } from "@/src/features/shared/lib/utils";
 import type { Dictionary } from "@/src/features/shared/types/dictionaries";
 import { SectionPrompt } from "./section-prompt";
 
@@ -33,8 +34,8 @@ export function ProjectsArchive({ dictionary }: ProjectsArchiveProps) {
             const description = entry?.description ?? "";
             const period = job?.period ?? project.period;
             const host = project.url
-              ?.replace(/^https?:\/\//, "")
-              .replace(/\/$/, "");
+              ? formatDisplayUrl(project.url)
+              : undefined;
 
             return (
               <li key={project.slug}>

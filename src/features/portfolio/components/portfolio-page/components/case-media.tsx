@@ -1,6 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import type { Dictionary } from "@/src/features/shared/types/dictionaries";
 import type { FlattenedProject } from "@/src/features/shared/lib/portfolio-data";
+import { formatDisplayUrl } from "@/src/features/shared/lib/utils";
 
 type CaseMediaProps = {
   project: FlattenedProject;
@@ -18,7 +19,7 @@ export function CaseMedia({
   newTabLabel,
 }: CaseMediaProps) {
   const host = project.url
-    ? project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    ? formatDisplayUrl(project.url)
     : `${project.slug}.local`;
 
   const visibleAchievements = project.achievements.slice(0, 6);
