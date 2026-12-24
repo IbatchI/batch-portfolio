@@ -1,3 +1,5 @@
+import Image from "next/image";
+import portrait from "@/public/images/portrait.jpg";
 import { portfolioData } from "@/src/features/shared/lib/portfolio-data";
 import type { Dictionary } from "@/src/features/shared/types/dictionaries";
 import { CopyEmailButton } from "./copy-email-button";
@@ -23,20 +25,13 @@ export function AboutCard({ dictionary }: AboutCardProps) {
       <div className="rounded-xl border border-outline-variant/60 bg-surface-container-high/60 p-4 shadow-md md:p-6">
         <div className="flex flex-col items-center gap-4 md:grid md:grid-cols-12 md:items-center md:gap-6">
           <div className="flex w-full justify-center md:col-span-4">
-            <div
-              className="flex h-36 w-full max-w-[200px] flex-col items-center justify-center rounded-lg border border-dashed border-outline-variant bg-surface-container-low p-3 text-center md:h-56 md:w-48 md:border-solid md:p-4"
-              aria-hidden="true"
-            >
-              <span className="font-sans text-4xl font-bold tracking-tight text-primary">
-                {dictionary.about.monogram}
-              </span>
-              <span className="mt-2 font-mono text-xs font-medium text-secondary">
-                {portfolioData.name} {portfolioData.lastName}
-              </span>
-              <span className="mt-1 font-mono text-[11px] text-outline">
-                portrait.pending
-              </span>
-            </div>
+            <Image
+              src={portrait}
+              alt={`${portfolioData.name} ${portfolioData.lastName}`}
+              placeholder="blur"
+              sizes="(min-width: 768px) 192px, 200px"
+              className="h-56 w-full max-w-[200px] rounded-lg border border-outline-variant object-cover object-top md:w-48"
+            />
           </div>
 
           <div className="w-full space-y-2 md:col-span-8 md:space-y-3">

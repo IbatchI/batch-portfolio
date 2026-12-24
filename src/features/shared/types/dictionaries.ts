@@ -106,7 +106,6 @@ export interface StackGroupLabels {
 
 export interface AboutLabels {
   bio: string;
-  monogram: string;
   role: string;
 }
 
