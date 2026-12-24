@@ -37,7 +37,7 @@ export function SiteHeader({ locale, nav }: SiteHeaderProps) {
     <header className="fixed top-0 z-50 w-full border-b border-outline-variant/70 bg-surface-container/95 pt-[env(safe-area-inset-top)] backdrop-blur-md">
       <div className="mx-auto flex h-12 max-w-[1120px] items-center justify-between px-4 md:h-14 md:px-8">
         <a
-          href="#trabajo"
+          href="#top"
           className="flex min-h-10 items-center font-mono text-xs font-medium tracking-tight transition-opacity hover:opacity-80 md:text-[13px]"
         >
           <span className="text-secondary">{portfolioData.handle}@portfolio</span>

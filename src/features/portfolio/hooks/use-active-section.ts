@@ -10,32 +10,29 @@ export function useActiveSection(defaultId: SectionId = "trabajo") {
   const [activeSection, setActiveSection] = useState<SectionId>(defaultId);
 
   useEffect(() => {
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
+    function update() {
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      // The last sections are too short to reach the reading line, so the page bottom picks the last one.
+      if (atBottom) return setActiveSection(SECTION_IDS[SECTION_IDS.length - 1]);
 
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        const top = visible[0];
-        if (top?.target.id) {
-          setActiveSection(top.target.id as SectionId);
-        }
-      },
-      {
-        rootMargin: "-20% 0px -55% 0px",
-        threshold: [0.1, 0.25, 0.5],
+      const line = window.innerHeight * 0.3;
+      let current: SectionId = defaultId;
+      for (const id of SECTION_IDS) {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= line) current = id;
       }
-    );
+      setActiveSection(current);
+    }
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [defaultId]);
 
   return activeSection;
 }
