@@ -7,6 +7,7 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
+import { requestSection } from "@/src/features/portfolio/hooks/use-active-section";
 import type { NavLabels } from "@/src/features/shared/types/dictionaries";
 import { NAV_ITEMS } from "./site-header";
 import { ShellLine } from "./shell-line";
@@ -101,6 +102,7 @@ export function TerminalPrompt({
     setCaret(0);
 
     if (result.type !== "go") return;
+    requestSection(result.id);
     document.getElementById(result.id)?.scrollIntoView({ block: "start" });
   }
 

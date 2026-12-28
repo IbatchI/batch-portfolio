@@ -6,6 +6,13 @@ const SECTION_IDS = ["trabajo", "archivo", "trayectoria", "stack", "sobre-mi"] a
 
 export type SectionId = (typeof SECTION_IDS)[number];
 
+// Several sections can share the page bottom on tall screens, so scroll position alone cannot tell which one was asked for.
+let requestedSection: SectionId | undefined;
+
+export function requestSection(id: string) {
+  requestedSection = SECTION_IDS.find((sectionId) => sectionId === id);
+}
+
 export function useActiveSection(defaultId: SectionId = "trabajo") {
   const [activeSection, setActiveSection] = useState<SectionId>(defaultId);
 
@@ -13,8 +20,11 @@ export function useActiveSection(defaultId: SectionId = "trabajo") {
     function update() {
       const atBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      // The last sections are too short to reach the reading line, so the page bottom picks the last one.
-      if (atBottom) return setActiveSection(SECTION_IDS[SECTION_IDS.length - 1]);
+      // The last sections are too short to reach the reading line, so the page bottom picks the requested or last one.
+      if (atBottom) {
+        return setActiveSection(requestedSection ?? SECTION_IDS[SECTION_IDS.length - 1]);
+      }
+      requestedSection = undefined;
 
       const line = window.innerHeight * 0.3;
       let current: SectionId = defaultId;
@@ -25,10 +35,21 @@ export function useActiveSection(defaultId: SectionId = "trabajo") {
       setActiveSection(current);
     }
 
+    function onClick(event: MouseEvent) {
+      const link = event.target instanceof Element && event.target.closest('a[href^="#"]');
+      if (!link) return;
+      requestSection(link.getAttribute("href")!.slice(1));
+      // Already at the bottom, the jump may not scroll, so no scroll event would follow.
+      if (requestedSection) setActiveSection(requestedSection);
+    }
+
+    requestSection(window.location.hash.slice(1));
     update();
+    document.addEventListener("click", onClick);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
+      document.removeEventListener("click", onClick);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
