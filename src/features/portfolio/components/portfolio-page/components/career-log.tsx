@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { portfolioData } from "@/src/features/shared/lib/portfolio-data";
 import type { Dictionary } from "@/src/features/shared/types/dictionaries";
 import { SectionPrompt } from "./section-prompt";
@@ -66,12 +67,12 @@ export function CareerLog({ dictionary }: CareerLogProps) {
                         *
                       </span>
                       {project.featured ? (
-                        <a
+                        <Link
                           href={`#${project.slug}`}
                           className="py-0.5 text-secondary underline-offset-2 transition-colors hover:text-on-surface hover:underline"
                         >
                           {entry?.name ?? project.key}
-                        </a>
+                        </Link>
                       ) : (
                         <span className="py-0.5">{entry?.name ?? project.key}</span>
                       )}

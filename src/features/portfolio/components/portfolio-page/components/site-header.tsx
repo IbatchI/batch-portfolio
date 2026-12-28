@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { Locale } from "@/src/features/shared/lib/get-preferred-locale";
 import { portfolioData } from "@/src/features/shared/lib/portfolio-data";
 import { cn } from "@/src/features/shared/lib/utils";
@@ -36,7 +37,7 @@ export function SiteHeader({ locale, nav }: SiteHeaderProps) {
   return (
     <header className="fixed top-0 z-50 w-full border-b border-outline-variant/70 bg-surface-container/95 pt-[env(safe-area-inset-top)] backdrop-blur-md">
       <div className="mx-auto flex h-12 max-w-[1120px] items-center justify-between px-4 md:h-14 md:px-8">
-        <a
+        <Link
           href="#top"
           className="flex min-h-10 items-center font-mono text-xs font-medium tracking-tight transition-opacity hover:opacity-80 md:text-[13px]"
         >
@@ -44,12 +45,12 @@ export function SiteHeader({ locale, nav }: SiteHeaderProps) {
           <span className="text-on-surface-variant">:</span>
           <span className="text-primary-container">~</span>
           <span className="text-on-surface-variant">$</span>
-        </a>
+        </Link>
 
         <div className="flex items-center gap-2 md:gap-6">
           <nav className="hidden items-center gap-1 md:flex md:gap-2" aria-label={nav.primary}>
             {NAV_ITEMS.map((item) => (
-              <a
+              <Link
                 key={item.id}
                 href={`#${item.id}`}
                 aria-current={isActive(item.id) ? "location" : undefined}
@@ -61,7 +62,7 @@ export function SiteHeader({ locale, nav }: SiteHeaderProps) {
                 )}
               >
                 {nav[item.labelKey]}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -71,13 +72,13 @@ export function SiteHeader({ locale, nav }: SiteHeaderProps) {
               labels={{ es: nav.localeEs, en: nav.localeEn }}
               label={nav.language}
             />
-            <a
+            <Link
               href="#sobre-mi"
               className="inline-flex size-11 items-center justify-center transition-opacity hover:opacity-90"
               aria-label={nav.about}
             >
               <BatmanMark className="size-7 md:size-8" />
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -93,7 +94,7 @@ export function SiteHeader({ locale, nav }: SiteHeaderProps) {
                 /
               </span>
             ) : null}
-            <a
+            <Link
               href={`#${item.id}`}
               aria-current={isActive(item.id) ? "location" : undefined}
               className={cn(
@@ -104,7 +105,7 @@ export function SiteHeader({ locale, nav }: SiteHeaderProps) {
               )}
             >
               {nav[item.labelKey]}
-            </a>
+            </Link>
           </div>
         ))}
       </nav>

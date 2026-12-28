@@ -43,7 +43,8 @@ export function useActiveSection(defaultId: SectionId = "trabajo") {
       if (requestedSection) setActiveSection(requestedSection);
     }
 
-    requestSection(window.location.hash.slice(1));
+    // Switching language remounts this without a hash, and must keep the section already requested.
+    if (window.location.hash) requestSection(window.location.hash.slice(1));
     update();
     document.addEventListener("click", onClick);
     window.addEventListener("scroll", update, { passive: true });

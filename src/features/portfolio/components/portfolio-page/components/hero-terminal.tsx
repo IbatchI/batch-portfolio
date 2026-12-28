@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   portfolioData,
   type FlattenedProject,
@@ -60,7 +61,7 @@ export function HeroTerminal({ dictionary, featured }: HeroTerminalProps) {
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {featured.map((project, index) => (
               <li key={project.slug}>
-                <a
+                <Link
                   href={`#${project.slug}`}
                   className="flex min-h-10 items-center justify-between rounded border border-outline-variant/60 bg-surface-container-low/80 px-2.5 py-2 font-mono text-xs text-primary transition-colors hover:border-primary hover:bg-surface-variant"
                 >
@@ -68,7 +69,7 @@ export function HeroTerminal({ dictionary, featured }: HeroTerminalProps) {
                   <span className="text-[10px] text-on-surface-variant" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

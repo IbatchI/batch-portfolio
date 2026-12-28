@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { LOCALES, type Locale } from "@/src/features/shared/lib/get-preferred-locale";
@@ -71,8 +72,9 @@ export function LocaleSwitcher({ locale, labels, label }: LocaleSwitcherProps) {
           const active = option === locale;
           return (
             <li key={option}>
-              <a
+              <Link
                 href={`/${option}`}
+                scroll={false}
                 hrefLang={option}
                 lang={option}
                 aria-current={active ? "true" : undefined}
@@ -85,7 +87,7 @@ export function LocaleSwitcher({ locale, labels, label }: LocaleSwitcherProps) {
                 onClick={() => setOpen(false)}
               >
                 {labels[option]}
-              </a>
+              </Link>
             </li>
           );
         })}
