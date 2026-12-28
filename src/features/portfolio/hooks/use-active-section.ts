@@ -18,15 +18,20 @@ export function useActiveSection(defaultId: SectionId = "trabajo") {
 
   useEffect(() => {
     function update() {
+      // innerHeight shrinks while the on-screen keyboard is open, which would misplace the reading line.
+      const viewportHeight = Math.max(
+        window.innerHeight,
+        document.documentElement.clientHeight
+      );
       const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        viewportHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       // The last sections are too short to reach the reading line, so the page bottom picks the requested or last one.
       if (atBottom) {
         return setActiveSection(requestedSection ?? SECTION_IDS[SECTION_IDS.length - 1]);
       }
       requestedSection = undefined;
 
-      const line = window.innerHeight * 0.3;
+      const line = viewportHeight * 0.3;
       let current: SectionId = defaultId;
       for (const id of SECTION_IDS) {
         const top = document.getElementById(id)?.getBoundingClientRect().top;

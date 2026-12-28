@@ -7,6 +7,7 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
+import { flushSync } from "react-dom";
 import { requestSection } from "@/src/features/portfolio/hooks/use-active-section";
 import type { NavLabels } from "@/src/features/shared/types/dictionaries";
 import { NAV_ITEMS } from "./site-header";
@@ -44,6 +45,8 @@ export function TerminalPrompt({
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const nextId = useRef(0);
+  const commands = useRef<string[]>([]);
+  const commandIndex = useRef(0);
   const [value, setValue] = useState("");
   const [caret, setCaret] = useState(0);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
@@ -75,9 +78,41 @@ export function TerminalPrompt({
     setCaret(element.selectionStart ?? value.length);
   }
 
+  function replaceInput(next: string) {
+    setValue(next);
+    setCaret(next.length);
+    requestAnimationFrame(() => {
+      inputRef.current?.setSelectionRange(next.length, next.length);
+    });
+  }
+
+  function recallCommand(step: -1 | 1) {
+    const index = commandIndex.current + step;
+    if (index < 0 || index > commands.current.length) return;
+    commandIndex.current = index;
+    replaceInput(commands.current[index] ?? "");
+  }
+
+  function goToSection(id: string) {
+    const scroll = () =>
+      document.getElementById(id)?.scrollIntoView({ block: "start" });
+
+    requestSection(id);
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      inputRef.current?.blur();
+      // Closing the on-screen keyboard moves the page after the first jump.
+      window.visualViewport?.addEventListener("resize", scroll, {
+        signal: AbortSignal.timeout(600),
+      });
+    }
+    scroll();
+  }
+
   function submit() {
     const result = runTerminalInput(value, sections);
     if (result.type === "empty") return;
+    commands.current.push(value.trim());
+    commandIndex.current = commands.current.length;
     if (result.type === "clear") {
       setHistory([]);
       setValue("");
@@ -94,28 +129,29 @@ export function TerminalPrompt({
     const output = result.type === "help" ? COMMANDS.join("\n") : undefined;
 
     nextId.current += 1;
-    setHistory((entries) => [
-      ...entries,
-      { id: nextId.current, input: value.trim(), error, output },
-    ]);
-    setValue("");
-    setCaret(0);
+    // The new history line pushes the sections down, so it must be on the page before jumping.
+    flushSync(() => {
+      setHistory((entries) => [
+        ...entries,
+        { id: nextId.current, input: value.trim(), error, output },
+      ]);
+      setValue("");
+      setCaret(0);
+    });
 
-    if (result.type !== "go") return;
-    requestSection(result.id);
-    document.getElementById(result.id)?.scrollIntoView({ block: "start" });
+    if (result.type === "go") goToSection(result.id);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     const atInputEnd = event.currentTarget.selectionStart === value.length;
     if (event.key === "Tab" && !event.shiftKey && preview.ghost && atInputEnd) {
       event.preventDefault();
-      const next = value + preview.ghost;
-      setValue(next);
-      setCaret(next.length);
-      requestAnimationFrame(() => {
-        inputRef.current?.setSelectionRange(next.length, next.length);
-      });
+      replaceInput(value + preview.ghost);
+      return;
+    }
+    if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      event.preventDefault();
+      recallCommand(event.key === "ArrowUp" ? -1 : 1);
       return;
     }
     if (event.key === "Enter") {
@@ -150,6 +186,7 @@ export function TerminalPrompt({
         </label>
         <ShellLine handle={handle}>
           <span className="group relative inline-flex min-w-[1ch] items-center">
+            {/* iOS zooms the page when a focused input is under 16px. */}
             <input
               ref={inputRef}
               id={inputId}
@@ -159,7 +196,7 @@ export function TerminalPrompt({
               autoComplete="off"
               autoCorrect="off"
               spellCheck={false}
-              className="absolute inset-0 w-full bg-transparent p-0 font-mono font-medium text-transparent outline-none focus-visible:outline-none"
+              className="absolute inset-0 w-full bg-transparent p-0 font-mono font-medium text-transparent outline-none focus-visible:outline-none pointer-coarse:text-base"
               style={{
                 caretColor: atEnd ? "transparent" : "var(--on-surface)",
               }}
