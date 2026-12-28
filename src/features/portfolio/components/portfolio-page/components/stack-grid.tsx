@@ -5,7 +5,7 @@ import {
 import type { Dictionary } from "@/src/features/shared/types/dictionaries";
 import { SectionPrompt } from "./section-prompt";
 
-const GROUP_KEYS = ["web", "mobile", "data", "tooling"] as const;
+const GROUP_KEYS = ["web", "data", "tooling", "ai"] as const;
 
 type StackGridProps = {
   dictionary: Dictionary;

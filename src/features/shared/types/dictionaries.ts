@@ -99,9 +99,9 @@ export interface SectionLabels {
 
 export interface StackGroupLabels {
   web: string;
-  mobile: string;
   data: string;
   tooling: string;
+  ai: string;
 }
 
 export interface AboutLabels {

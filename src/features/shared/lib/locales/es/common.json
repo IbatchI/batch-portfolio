@@ -36,14 +36,14 @@
     "aboutFile": "sobre-mi.md"
   },
   "about": {
-    "bio": "Soy Lucas, desarrollador frontend enfocado en precisión técnica, rendimiento y experiencia de usuario. Trabajo integrado a equipos de producto y en proyectos exigentes donde el detalle visual y la estabilidad no son negociables. Me apasiona el cruce entre diseño de interacción y código mantenible.",
+    "bio": "Soy Lucas, desarrollador frontend especializado en React y Next.js. Lideré equipos, desde la arquitectura y la planificación de sprints hasta el trato con el cliente, y hoy trabajo en la web oficial de RIU Hotels & Resorts. Me interesa mucho la automatización de procesos con IA: armo flujos en los que los agentes parten de una spec, siguen reglas claras de arquitectura y pasan por controles automáticos, y reviso el resultado antes de integrarlo.",
     "role": "Lucas - Senior Frontend Developer"
   },
   "experience": {
     "jobs": [
       {
         "company": "Mindata",
-        "role": "Senior Frontend · Angular",
+        "role": "Senior Frontend",
         "period": "May 2026 - Presente"
       },
       {
@@ -59,14 +59,14 @@
       },
       {
         "company": "Agripay",
-        "role": "Frontend · Angular",
+        "role": "Frontend",
         "period": "Sep 2021 - May 2022"
       }
     ],
     "projects": {
       "RIU Hotels Website": {
         "name": "RIU Hotels & Resorts - Web Oficial",
-        "description": "Mindata es una consultora de servicios digitales con enfoque ágil y equipos distribuidos. Como desarrollador senior frontend en Angular, trabajo en la web oficial de RIU Hotels & Resorts (riu.com/es): sitio multilenguaje de alto tráfico para una cadena hotelera global, con foco en calidad de código, arquitectura frontend y experiencia de usuario a escala."
+        "description": "Mindata es una consultora de servicios digitales con enfoque ágil y equipos distribuidos. Como desarrollador senior frontend, trabajo en la web oficial de RIU Hotels & Resorts (riu.com/es): sitio multilenguaje de alto tráfico para una cadena hotelera global, con foco en calidad de código, arquitectura frontend y experiencia de usuario a escala."
       },
       "YClick": {
         "name": "YClick (YPF)",
@@ -98,7 +98,7 @@
       },
       "Agripay Back Office": {
         "name": "Agripay - Back Office",
-        "description": "Agripay es una fintech pampeana con más de 30 años de experiencia en el agro: crearon la primera billetera no monetaria del mundo para convertir granos en moneda transaccional. Integré el equipo frontend en Angular, tomando decisiones técnicas y configurando desde cero el testing E2E con Cypress. Desarrollamos el back office web con paridad funcional respecto a la app mobile, digitalizando el circuito de pagos del agro junto a equipos de mobile y backend. agripay.ar es referencia de la empresa; la landing no fue parte de mi scope."
+        "description": "Agripay es una fintech pampeana con más de 30 años de experiencia en el agro: crearon la primera billetera no monetaria del mundo para convertir granos en moneda transaccional. Integré el equipo frontend, tomando decisiones técnicas y configurando desde cero el testing E2E con Cypress. Desarrollamos el back office web con paridad funcional respecto a la app mobile, digitalizando el circuito de pagos del agro junto a equipos de mobile y backend. agripay.ar es referencia de la empresa; la landing no fue parte de mi scope."
       }
     },
     "achievements": {
@@ -145,10 +145,10 @@
   },
   "stack": {
     "groups": {
-      "web": "Interfaces web",
-      "mobile": "Aplicaciones móviles",
+      "web": "Web y móvil",
       "data": "Datos y estado",
-      "tooling": "Testing y tooling"
+      "tooling": "Testing y tooling",
+      "ai": "Desarrollo con IA"
     }
   },
   "education": {

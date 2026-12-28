@@ -17,7 +17,7 @@ export const portfolioData = {
           featured: true,
           role: "Senior Developer",
           windowFile: "riu-hotels.ts",
-          windowMeta: "angular",
+          windowMeta: "typescript",
           url: "https://www.riu.com/es",
           achievements: [
             "i18n",
@@ -25,7 +25,7 @@ export const portfolioData = {
             "codeStandards",
             "featureArchitecture",
           ],
-          tech: ["Angular", "TypeScript", "Jest"],
+          tech: ["TypeScript", "Jest"],
         },
       ],
     },
@@ -266,7 +266,7 @@ export const portfolioData = {
           featured: false,
           role: "Front developer",
           windowFile: "agripay.ts",
-          windowMeta: "angular",
+          windowMeta: "typescript",
           url: "https://agripay.ar/",
           achievements: [
             "e2eLeadership",
@@ -276,7 +276,7 @@ export const portfolioData = {
             "testing",
             "cicd",
           ],
-          tech: ["Angular", "TypeScript", "Cypress", "Jest", "GitHub Actions"],
+          tech: ["TypeScript", "Cypress", "Jest", "GitHub Actions"],
         },
       ],
     },
@@ -299,11 +299,21 @@ export const portfolioData = {
     { id: "zustand", name: "Zustand" },
     { id: "zod", name: "Zod" },
     { id: "reactHookForm", name: "React Hook Form" },
+    { id: "claudeCode", name: "Claude Code" },
+    { id: "cursor", name: "Cursor" },
+    { id: "openspec", name: "OpenSpec" },
+    { id: "mcp", name: "MCP" },
   ] as const,
 
   stackGroups: {
-    web: ["react", "nextjs", "typescript", "javascript", "tailwind"] as const,
-    mobile: ["reactNative"] as const,
+    web: [
+      "react",
+      "nextjs",
+      "reactNative",
+      "typescript",
+      "javascript",
+      "tailwind",
+    ] as const,
     data: ["reactQuery", "zustand", "zod", "reactHookForm"] as const,
     tooling: [
       "vitest",
@@ -313,6 +323,7 @@ export const portfolioData = {
       "gitlab",
       "storybook",
     ] as const,
+    ai: ["claudeCode", "cursor", "openspec", "mcp"] as const,
   },
 
   contact: {
