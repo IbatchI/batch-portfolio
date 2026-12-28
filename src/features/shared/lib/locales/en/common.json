@@ -14,7 +14,7 @@
   },
   "hero": {
     "whoami": "whoami",
-    "headline": "Senior frontend.",
+    "headline": "Lucas Hernandez, senior frontend developer.",
     "subheadline": "This is what I built.",
     "lsWork": "ls -1 work/",
     "ready": "ready",
@@ -36,8 +36,8 @@
     "aboutFile": "about.md"
   },
   "about": {
-    "bio": "I'm Lucas, a frontend developer specializing in React and Next.js. I've led teams, handling everything from architecture and sprint planning to client communication, and I currently work on the official RIU Hotels & Resorts website. I'm especially interested in automating processes with AI: I build workflows where agents start from a spec, follow clear architecture rules, and go through automated checks, and I review the output before merging it.",
-    "role": "Lucas - Senior Frontend Developer"
+    "bio": "I'm Lucas Hernandez, a frontend developer specializing in React and Next.js. I've led teams, handling everything from architecture and sprint planning to client communication, and I currently work on the official RIU Hotels & Resorts website. I'm especially interested in automating processes with AI: I build workflows where agents start from a spec, follow clear architecture rules, and go through automated checks, and I review the output before merging it.",
+    "role": "Lucas Hernandez - Senior Frontend Developer"
   },
   "experience": {
     "jobs": [
@@ -166,8 +166,8 @@
     "linkedin": "LinkedIn"
   },
   "meta": {
-    "title": "Lucas Hernandez | Frontend Developer",
-    "description": "Lucas Hernandez Portfolio - Frontend Developer specialist in React, Next.js and TypeScript"
+    "title": "Lucas Hernandez | React & Next.js Frontend Developer",
+    "description": "Portfolio of Lucas Mateo Hernandez, senior frontend developer specializing in React, Next.js, and AI automation. Projects for RIU, YPF, and Core DAO."
   },
   "notFound": {
     "terminalTitle": "lucas@portfolio - bash - 80x24",

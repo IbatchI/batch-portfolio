@@ -74,7 +74,7 @@ export default async function OpengraphImage({
               <span style={{ color: "#c5ffbf", fontWeight: 700 }}>
                 {portfolioData.handle}
               </span>
-              <span style={{ color: "#ffb1c4" }}>❯</span>
+              <span style={{ color: "#ffb1c4" }}>{">"}</span>
               <span style={{ color: "#87d5c8" }}>{dictionary.hero.whoami}</span>
             </div>
             <div
@@ -89,9 +89,6 @@ export default async function OpengraphImage({
             </div>
             <div style={{ fontSize: 44, fontWeight: 600, color: "#87d5c8" }}>
               {dictionary.hero.subheadline}
-            </div>
-            <div style={{ marginTop: 16, fontSize: 28, color: "#c1c9bc" }}>
-              {`${portfolioData.name} ${portfolioData.lastName} · ${portfolioData.title}`}
             </div>
           </div>
         </div>
