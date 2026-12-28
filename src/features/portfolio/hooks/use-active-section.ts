@@ -42,10 +42,13 @@ export function useActiveSection(defaultId: SectionId = "trabajo") {
 
     function onClick(event: MouseEvent) {
       const link = event.target instanceof Element && event.target.closest('a[href^="#"]');
-      if (!link) return;
-      requestSection(link.getAttribute("href")!.slice(1));
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const id = link.getAttribute("href")!.slice(1);
+      requestSection(id);
       // Already at the bottom, the jump may not scroll, so no scroll event would follow.
       if (requestedSection) setActiveSection(requestedSection);
+      // next/link does not scroll when the URL already has this hash.
+      (id === "top" ? document.body : document.getElementById(id))?.scrollIntoView();
     }
 
     // Switching language remounts this without a hash, and must keep the section already requested.
