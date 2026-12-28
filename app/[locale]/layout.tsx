@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { getDictionary } from "@/src/features/shared/lib/get-dictionary";
 import {
@@ -10,16 +10,17 @@ import {
 import { getSiteUrl } from "@/src/features/shared/lib/site-url";
 import "../globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+// Kept in the repo because downloading them from Google during the build made deploys fail.
+const plusJakarta = localFont({
+  src: "../fonts/plus-jakarta-sans-latin.woff2",
   variable: "--font-plus-jakarta",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: "../fonts/jetbrains-mono-latin.woff2",
   variable: "--font-jetbrains-mono",
-  weight: ["400", "500", "700"],
+  weight: "400 700",
 });
 
 const OG_LOCALE = { es: "es_AR", en: "en_US" } as const;
