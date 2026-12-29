@@ -24,3 +24,4 @@ Open [http://localhost:3000](http://localhost:3000). Locale is detected from `Ac
 - `pnpm build` - production build
 - `pnpm start` - run production build
 - `pnpm lint` - ESLint
+- `pnpm test:e2e` - builds the site and checks header, console, and archive navigation in the installed Google Chrome (desktop and mobile)

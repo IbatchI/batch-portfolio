@@ -1,9 +1,11 @@
 import Link from "next/link";
 import {
+  getArchiveProjects,
   portfolioData,
   type FlattenedProject,
 } from "@/src/features/shared/lib/portfolio-data";
 import type { Dictionary } from "@/src/features/shared/types/dictionaries";
+import type { TerminalDirectory } from "./terminal-input";
 import { TerminalPrompt } from "./terminal-prompt";
 import { TerminalWindow } from "./terminal-window";
 
@@ -12,11 +14,51 @@ type HeroTerminalProps = {
   featured: FlattenedProject[];
 };
 
+function toDirectoryName(navLabel: string) {
+  return navLabel.replace(/^~\//, "");
+}
+
 export function HeroTerminal({ dictionary, featured }: HeroTerminalProps) {
+  const { nav, hero, sections } = dictionary;
+  const workDirectories = [
+    ...featured.map(({ slug }) => ({ id: slug, name: slug })),
+    { id: "archivo", name: dictionary.hero.archiveDirectory },
+  ];
   const foundLabel = dictionary.hero.directoriesFound.replace(
     "{count}",
-    String(featured.length)
+    String(workDirectories.length)
   );
+  const terminalDirectories: TerminalDirectory[] = [
+    {
+      id: "trabajo",
+      label: toDirectoryName(nav.work),
+      entries: workDirectories.map(({ id, name }) => ({ id, label: `${name}/` })),
+    },
+    {
+      id: "trayectoria",
+      label: toDirectoryName(nav.career),
+      entries: portfolioData.experience.map(({ company }) => ({ label: company })),
+    },
+    {
+      id: "stack",
+      label: toDirectoryName(nav.stack),
+      entries: portfolioData.skillsCatalog.map(({ name }) => ({ label: name })),
+    },
+    {
+      id: "sobre-mi",
+      label: toDirectoryName(nav.about),
+      entries: [{ id: "sobre-mi", label: sections.aboutFile }],
+    },
+    {
+      id: "archivo",
+      label: hero.archiveDirectory,
+      entries: getArchiveProjects().map(({ slug }) => ({ id: slug, label: `${slug}/` })),
+    },
+    ...hero.personal.map(({ directory, items }) => ({
+      label: directory,
+      entries: items.map((label) => ({ label })),
+    })),
+  ];
 
   return (
     <section className="w-full pt-2 md:pb-2 md:pt-4" aria-labelledby="hero-headline">
@@ -58,14 +100,14 @@ export function HeroTerminal({ dictionary, featured }: HeroTerminalProps) {
         </div>
 
         <div className="flex flex-col gap-3 pt-0.5">
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {featured.map((project, index) => (
-              <li key={project.slug}>
+          <ul className="grid grid-cols-2 gap-2">
+            {workDirectories.map((directory, index) => (
+              <li key={directory.id}>
                 <Link
-                  href={`#${project.slug}`}
+                  href={`#${directory.id}`}
                   className="flex min-h-10 items-center justify-between rounded border border-outline-variant/60 bg-surface-container-low/80 px-2.5 py-2 font-mono text-xs text-primary transition-colors hover:border-primary hover:bg-surface-variant"
                 >
-                  <span>{project.slug}/</span>
+                  <span>{directory.name}/</span>
                   <span className="text-[10px] text-on-surface-variant" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -91,10 +133,11 @@ export function HeroTerminal({ dictionary, featured }: HeroTerminalProps) {
 
         <TerminalPrompt
           handle={portfolioData.handle}
-          nav={dictionary.nav}
+          directories={terminalDirectories}
           commandLabel={dictionary.hero.commandLabel}
           commandNotFound={dictionary.hero.commandNotFound}
           noSuchDirectory={dictionary.hero.noSuchDirectory}
+          listOnly={dictionary.hero.listOnly}
         />
       </TerminalWindow>
     </section>

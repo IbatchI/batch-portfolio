@@ -66,16 +66,12 @@ export function CareerLog({ dictionary }: CareerLogProps) {
                       <span className="text-primary" aria-hidden="true">
                         *
                       </span>
-                      {project.featured ? (
-                        <Link
-                          href={`#${project.slug}`}
-                          className="py-0.5 text-secondary underline-offset-2 transition-colors hover:text-on-surface hover:underline"
-                        >
-                          {entry?.name ?? project.key}
-                        </Link>
-                      ) : (
-                        <span className="py-0.5">{entry?.name ?? project.key}</span>
-                      )}
+                      <Link
+                        href={`#${project.slug}`}
+                        className="py-0.5 text-secondary underline-offset-2 transition-colors hover:text-on-surface hover:underline"
+                      >
+                        {entry?.name ?? project.key}
+                      </Link>
                     </li>
                   );
                 })}

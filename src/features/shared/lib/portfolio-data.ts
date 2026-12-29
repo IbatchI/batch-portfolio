@@ -37,8 +37,8 @@ export const portfolioData = {
         {
           key: "YClick",
           slug: "yclick",
-          featured: true,
-          role: "Team lead",
+          featured: false,
+          role: "Team Lead",
           windowFile: "yclick-invest.tsx",
           windowMeta: "react",
           url: "https://yclick-home.ypf.com/#/",
@@ -188,7 +188,7 @@ export const portfolioData = {
         {
           key: "UP App",
           slug: "up-app",
-          featured: true,
+          featured: false,
           role: "Senior Developer",
           windowFile: "up-app-pipeline.tsx",
           windowMeta: "expo/react native",
@@ -224,7 +224,7 @@ export const portfolioData = {
         {
           key: "Core DAO Ecosystem",
           slug: "core-dao",
-          featured: true,
+          featured: false,
           role: "Senior Developer",
           windowFile: "core-dao-webgl.ts",
           windowMeta: "next",
@@ -364,11 +364,7 @@ export function getAllProjects(): FlattenedProject[] {
 }
 
 export function getFeaturedProjects(): FlattenedProject[] {
-  const featuredOrder = ["riu-hotels", "up-app", "core-dao", "yclick"];
-  const featured = getAllProjects().filter((project) => project.featured);
-  return featuredOrder
-    .map((slug) => featured.find((project) => project.slug === slug))
-    .filter((project): project is FlattenedProject => Boolean(project));
+  return getAllProjects().filter((project) => project.featured);
 }
 
 export function getArchiveProjects(): FlattenedProject[] {

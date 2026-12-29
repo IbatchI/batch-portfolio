@@ -77,12 +77,15 @@ export interface HeroLabels {
   headline: string;
   subheadline: string;
   lsWork: string;
+  archiveDirectory: string;
   ready: string;
   session: string;
   directoriesFound: string;
   commandLabel: string;
   commandNotFound: string;
   noSuchDirectory: string;
+  listOnly: string;
+  personal: Array<{ directory: string; items: string[] }>;
 }
 
 export interface SectionLabels {

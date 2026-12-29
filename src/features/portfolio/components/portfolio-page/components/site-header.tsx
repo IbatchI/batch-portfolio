@@ -12,7 +12,7 @@ import {
 import { BatmanMark } from "./batman-mark";
 import { LocaleSwitcher } from "./locale-switcher";
 
-export const NAV_ITEMS: {
+const NAV_ITEMS: {
   id: SectionId;
   labelKey: "work" | "career" | "stack" | "about";
 }[] = [

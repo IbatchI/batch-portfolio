@@ -9,15 +9,15 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { requestSection } from "@/src/features/portfolio/hooks/use-active-section";
-import type { NavLabels } from "@/src/features/shared/types/dictionaries";
-import { NAV_ITEMS } from "./site-header";
 import { ShellLine } from "./shell-line";
 import {
   COMMANDS,
   previewTerminalInput,
   runTerminalInput,
-  type TerminalSection,
+  type TerminalDirectory,
+  type TerminalEntry,
 } from "./terminal-input";
+import { TerminalListing } from "./terminal-listing";
 import { TerminalPainted } from "./terminal-painted";
 
 type HistoryEntry = {
@@ -25,22 +25,25 @@ type HistoryEntry = {
   input: string;
   error?: string;
   output?: string;
+  listing?: { entries: TerminalEntry[]; inline: boolean };
 };
 
 type TerminalPromptProps = {
   handle: string;
-  nav: NavLabels;
+  directories: TerminalDirectory[];
   commandLabel: string;
   commandNotFound: string;
   noSuchDirectory: string;
+  listOnly: string;
 };
 
 export function TerminalPrompt({
   handle,
-  nav,
+  directories,
   commandLabel,
   commandNotFound,
   noSuchDirectory,
+  listOnly,
 }: TerminalPromptProps) {
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -51,11 +54,7 @@ export function TerminalPrompt({
   const [caret, setCaret] = useState(0);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
 
-  const sections: TerminalSection[] = NAV_ITEMS.map((item) => ({
-    id: item.id,
-    label: nav[item.labelKey].replace(/^~\//, ""),
-  }));
-  const preview = previewTerminalInput(value, sections);
+  const preview = previewTerminalInput(value, directories);
   const atEnd = caret === value.length;
 
   useEffect(() => {
@@ -109,7 +108,7 @@ export function TerminalPrompt({
   }
 
   function submit() {
-    const result = runTerminalInput(value, sections);
+    const result = runTerminalInput(value, directories);
     if (result.type === "empty") return;
     commands.current.push(value.trim());
     commandIndex.current = commands.current.length;
@@ -124,8 +123,13 @@ export function TerminalPrompt({
       result.type === "not-found"
         ? commandNotFound.replace("{command}", result.command)
         : result.type === "missing"
-          ? noSuchDirectory.replace("{path}", result.path)
-          : undefined;
+          ? noSuchDirectory
+              .replace("{command}", result.command)
+              .replace("{path}", result.path)
+          : result.type === "list-only"
+            ? listOnly.replaceAll("{path}", result.path)
+            : undefined;
+    const listing = result.type === "list" ? result : undefined;
     const output = result.type === "help" ? COMMANDS.join("\n") : undefined;
 
     nextId.current += 1;
@@ -133,13 +137,15 @@ export function TerminalPrompt({
     flushSync(() => {
       setHistory((entries) => [
         ...entries,
-        { id: nextId.current, input: value.trim(), error, output },
+        { id: nextId.current, input: value.trim(), error, output, listing },
       ]);
       setValue("");
       setCaret(0);
     });
 
     if (result.type === "go") goToSection(result.id);
+    // A long answer can push the prompt below the screen.
+    else inputRef.current?.scrollIntoView({ block: "nearest" });
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
@@ -165,7 +171,7 @@ export function TerminalPrompt({
       {history.map((entry) => (
         <div key={entry.id} className="space-y-1">
           <ShellLine handle={handle}>
-            <TerminalPainted input={entry.input} sections={sections} />
+            <TerminalPainted input={entry.input} directories={directories} />
           </ShellLine>
           {entry.error ? (
             <p role="alert" className="font-mono text-sm text-error">
@@ -177,6 +183,7 @@ export function TerminalPrompt({
               {entry.output}
             </p>
           ) : null}
+          {entry.listing ? <TerminalListing {...entry.listing} /> : null}
         </div>
       ))}
 
@@ -213,7 +220,7 @@ export function TerminalPrompt({
             />
             <TerminalPainted
               input={value}
-              sections={sections}
+              directories={directories}
               ghost={preview.ghost}
               showCaret={atEnd}
             />

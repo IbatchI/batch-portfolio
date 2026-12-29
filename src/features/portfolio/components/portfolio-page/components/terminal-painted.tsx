@@ -1,23 +1,23 @@
 import {
   previewTerminalInput,
-  type TerminalSection,
+  type TerminalDirectory,
 } from "./terminal-input";
 import { TerminalGhost } from "./terminal-ghost";
 
 type TerminalPaintedProps = {
   input: string;
-  sections: TerminalSection[];
+  directories: TerminalDirectory[];
   ghost?: string;
   showCaret?: boolean;
 };
 
 export function TerminalPainted({
   input,
-  sections,
+  directories,
   ghost = "",
   showCaret = false,
 }: TerminalPaintedProps) {
-  const preview = previewTerminalInput(input, sections);
+  const preview = previewTerminalInput(input, directories);
   const commandClass =
     preview.tone === "invalid"
       ? "text-error"

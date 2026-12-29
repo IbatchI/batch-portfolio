@@ -17,17 +17,53 @@
     "headline": "Lucas Hernandez, frontend senior.",
     "subheadline": "Esto es lo que construí.",
     "lsWork": "ls -1 trabajo/",
+    "archiveDirectory": "archivo",
     "ready": "ready",
     "session": "session :: zsh",
     "directoriesFound": "{count} directorios encontrados",
     "commandLabel": "Comando",
     "commandNotFound": "zsh: command not found: {command}",
-    "noSuchDirectory": "cd: no such file or directory: {path}"
+    "noSuchDirectory": "{command}: no such file or directory: {path}",
+    "listOnly": "cd: {path} no es una sección. Probá: ls {path}",
+    "personal": [
+      {
+        "directory": "pelis-favoritas",
+        "items": [
+          "Batman: El caballero de la noche",
+          "El Señor de los Anillos: La Comunidad del Anillo",
+          "Harry Potter y el prisionero de Azkaban",
+          "Cinema Paradiso",
+          "Good Will Hunting"
+        ]
+      },
+      {
+        "directory": "juegos-favoritos",
+        "items": [
+          "Assassin's Creed II",
+          "God of War",
+          "The Witcher 3: Wild Hunt",
+          "The Last of Us",
+          "BioShock Infinite",
+          "The Legend of Zelda: Breath of the Wild"
+        ]
+      },
+      {
+        "directory": "hobbies",
+        "items": [
+          "Jugar al fútbol",
+          "Ir al cine",
+          "Ir al gimnasio",
+          "Viajar",
+          "Juntarme con amigos",
+          "Hacer trekking"
+        ]
+      }
+    ]
   },
   "sections": {
     "workPrompt": "~/trabajo",
     "workBranch": "main",
-    "workIntro": "Casos donde la arquitectura frontend resolvió problemas concretos de escala, rendimiento y producto.",
+    "workIntro": "Mi trabajo actual. Los proyectos anteriores están en el archivo.",
     "archivePrompt": "~/trabajo/archivo",
     "archiveHint": "Expandí una fila para ver el detalle.",
     "careerPrompt": "~/trayectoria",
