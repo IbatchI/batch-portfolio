@@ -74,7 +74,8 @@ export async function generateMetadata({
       description: dictionary.meta.description,
     },
     icons: {
-      icon: [{ url: "/icons/batman-head.svg", type: "image/svg+xml" }],
+      // Google Search does not support SVG favicons.
+      icon: [{ url: "/icons/batman-head.png", type: "image/png", sizes: "192x192" }],
     },
   };
 }
